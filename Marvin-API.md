@@ -25,7 +25,7 @@ X-API-Token: XYZ
 "OK"
 ```
 
-## Create a task
+## Create a task (stable)
 
 You can quickly create a task with a POST request:
 
@@ -64,11 +64,11 @@ The title will be processed similar to autocompletion within Marvin.  So if you 
 
 See [[Marvin data types]] for documentation about how these fields work.
 
-## Create a project
+## Create a project (stable, but new endpoint will be added)
 
 You can also create a project with a POST request.  Use the `addTask` API above and put "p: " or "project: " at the start of the task title.
 
-## Get the currently tracked task
+## Get the currently tracked task (stable)
 
 ```
 GET /api/trackedItem
@@ -81,7 +81,7 @@ X-API-Token: XYZ
 }
 ```
 
-## Get tasks and projects scheduled today (including rollover/auto-schedule due items if enabled)
+## Get tasks and projects scheduled today (including rollover/auto-schedule due items if enabled) (stable, but improvements coming)
 
 ```
 GET /api/todayItems
@@ -90,7 +90,7 @@ X-API-Token: XYZ
 [...]
 ```
 
-## Get tasks and projects that are due today
+## Get tasks and projects that are due today (stable, but improvements coming)
 
 ```
 GET /api/dueItems
@@ -100,7 +100,7 @@ X-API-Token: XYZ
 ```
 
 
-## Get a list of all categories
+## Get a list of all categories (stable)
 
 ```
 GET /api/categories
@@ -109,7 +109,7 @@ X-API-Token: XYZ
 [...]
 ```
 
-## Get a list of all labels
+## Get a list of all labels (stable)
 
 ```
 GET /api/labels
