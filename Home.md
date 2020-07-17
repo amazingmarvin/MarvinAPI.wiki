@@ -4,7 +4,9 @@ Please read the entire Overview before diving in.
 
 ## Direct database access
 
-The vast majority of your data lives in a cloudant database.  You are free to consume and modify your data as you see fit, but keep in mind that you might break your Marvin or lose data.  I recommend making a backup before you start as well as regular backups (perhaps using the Desktop app).  [[Get started with database access|Database Access]].
+The vast majority of your data lives in a cloudant database.  You are free to consume and modify your data as you see fit, but keep in mind that you might break your Marvin or lose data.  I recommend making a backup before you start as well as regular backups (perhaps using the Desktop app).
+
+[[Get started with database access|Database Access]].
 
 ## Marvin's API
 
