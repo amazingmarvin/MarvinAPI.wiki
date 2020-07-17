@@ -1,4 +1,4 @@
-First grab your `databaseAddress`, `databaseUser`, and `databasePassword` [here](https://app.amazingmarvin.com/pre?api).
+First grab your `databaseUri`, `databaseUser`, and `databasePassword` [here](https://app.amazingmarvin.com/pre?api).
 
 Then use the [couchdb API](https://docs.couchdb.org/en/stable/api/index.html) to get it done.
 
