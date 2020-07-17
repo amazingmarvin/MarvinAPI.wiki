@@ -25,3 +25,7 @@ Each item has `db` which tells you what type of item it is.  Here is a list of a
 "Tasks" # Task data (stable)
 "TimeData" # unused legacy data
 ```
+
+# Other attributes
+
+For documentation of these item types, see [[Marvin data types]].
