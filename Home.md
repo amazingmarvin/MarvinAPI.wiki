@@ -1,3 +1,5 @@
+Please read the entire Overview before diving in.
+
 # Overview
 
 ## Direct database access
