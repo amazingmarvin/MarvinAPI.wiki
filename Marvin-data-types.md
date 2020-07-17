@@ -1,0 +1,116 @@
+When you access or modify the data from your database, you can use the following documentation to know what the fields mean.
+
+# Tasks
+
+```javascript
+/**
+ * @typedef {Object} Task
+ * @property {String} _id - The task's unique ID.  For tasks generated from recurring tasks, this is of the form `${date}-${id}` where date is YYYY-MM-DD and id is the recurring task's id.
+ * @property {String} title - The task's title, like "Go to market".
+ * @property {String} parentId - ID of parent project or category, or "unassigned".
+ * @property {String} dueDate - When this project should be completed, formatted as "YYYY-MM-DD". Or null if no dueDate.
+ * @property {String} startDate - When this task can be started, formatted as "YYYY-MM-DD". Or null if no start date.
+ * @property {String} endDate - When this task should be completed (soft deadline), formatted as "YYYY-MM-DD". Or null if no end date.
+ * @property {String} day - Which day the task is scheduled, in the format "YYYY-MM-DD", or "unassigned".  Guaranteed to be "YYYY-MM-DD" if the task is done.
+ * @property {String} firstScheduled - Which day the task was first assigned to, formatted as "YYYY-MM-DD" or "unassigned" if it was never scheduled yet. Used to calculate how many !!! in procrastination strategy.
+ * @property {String} plannedWeek - Which week the task is planned for. Date of the Monday of the ISO week (Mon-Sun) formatted as "YYYY-MM-DD"
+ * @property {String} plannedMonth - Which month the task is planned for. "YYYY-MM"
+ * @property {String} sprintId - The task's sprint, null if nothing
+ * @property {Number} rank - The task's sort order in the day view.
+ * @property {Number} masterRank - The task's sort order within the master list.  Having two ranks is necessary since scheduled tasks are shown in the master list, just grayed out.  And completed tasks within a project are shown crossed out.
+ * @property {Boolean} done - True if this task has been completed.
+ * @property {Number|null} completedAt - Date.now() when this task was completed.
+ * @property {Number} duration - How long the user worked on this task (in ms). As of 1.18.0, only set when the task is done.
+ * @property {Number} firstTracked - When this task was first tracked (Date.now()).
+ * @property {Number} doneAt - When this task was completed (Date.now()).
+ * @property {Boolean} isReward - True if this task is a reward task.
+ * @property {Boolean} isStarred - Used for priorities strategy. 3=red, 2=orange, 1=yellow (or true from old version).
+ * @property {Boolean} isFrogged - True if this task has been frogged for eatThatFrog. 1=normal, 2=baby, 3=monster.
+ * @property {Boolean} isPinned - Whether this task has been pinned to the master list.  In other words, scheduling it will just schedule a copy, and this task will remain in the master list.
+ * @property {String} pinId - The pinned task that this task was copied from.
+ * @property {Boolean} recurring - True if this task was generated via a recurring task.
+ * @property {String} recurringTaskId - The recurring task that generated this task.
+ * @property {Boolean} echo - True if this is an "echo" task (from RecurringTask type="echo").
+ * @property {String} echoId - ID of task used to create this task (from RecurringTask type="echo").
+ * @property {String} link - System-created tasks can have links, i.e. to "/braindump".  This is in the link target.
+ * @property {Object.<String,Subtask>} subtasks - ID => Subtask.
+ * @property {String} colorBar - One of null, "red", "yellow", "green" or "blue". No longer used.
+ * @property {String[]} labelIds - The IDs of labels assigned to the task.  Any labelId that doesn't correspond to an existing label in strategySettings.labels should be ignored.
+ * @property {Number} timeEstimate - How long the user thinks the task will take, in ms.
+ * @property {String} note - Task note for "notes" strategy.
+ * @property {String} email - Email HTML used to create note via "email" strategy.
+ * @property {String} dailySection - Section used in dailyStructure.
+ * @property {String} bonusSection - Section used in bonusStructure.
+ * @property {String} customSection - Section used in customStructure.
+ * @property {String} timeBlockSection - Section used in plannerStructure.
+ * @property {Object.<String,Boolean>} dependsOn - ID => true. Task and project IDs of items that have to be completed before this item can be worked on.
+ * @property {Boolean} backburner - Tasks created in the backburner are given this property if they don't get the backburner status from their parent. Tasks can also be in the backburner due to a label, dependency, start date, or inheritance without having backburner=true.
+ * @property {String} reviewDate - Date when user wants to review a task, formatted as "YYYY-MM-DD".
+ * @property {Number} itemSnoozeTime - Date.now() until when task is snoozed.  While snoozed the task is hidden everywhere except the master list.
+ * @property {String} permaSnoozeTime - Time (HH:mm) until when task is snoozed (NOT cleared on reschedule).
+ * @property {String} calId - ID (from Marvin) of calendar this task has been created from / assigned to.
+ * @property {String} calURL - Unique URL of this task in the calendar.
+ * @property {String} etag - Calendar etag to determine when an update is needed.
+ * @property {String} calData - Calendar data.  This string is modified and sent to server to update when tasks in Marvin change.
+
+ * NEW REMINDER FORMAT
+ * @property {String} taskTime - "HH:mm" time extracted from title
+ * @property {Number} reminderOffset - Reminder offset, either manually set or taken from default at reminder creation.
+ * @property {String} reminderTime - The unix timestamp (seconds) of the first reminder (i.e. before any snoozes), computed with taskTime and reminderOffset (or defaultOffset)
+ * @property {Number} snooze - Snooze duration, either manually set or taken from default at reminder creation.
+ * @property {Number} autoSnooze - Whether to autoSnooze, either manually set or taken from default at reminder creation.
+ *
+ * OLD REMINDER FORMAT
+ * @property {String} remindAt - Time when user should be reminded, "YYYY-MM-DD HH:mm".
+ * @property {Object} reminder - How remindAt was chosen, so that if the task is renamed, the reminder can be updated.
+ * @property {String} reminder.time - Event time that was used to create the event.
+ * @property {Number} reminder.diff - Number of ms before reminder.time when remindAt is scheduled.
+ */
+```
+
+# Subtasks
+
+```javascript
+/**
+ * @typedef {Object} Subtask
+ * @property {String} title - The subtask title, like "Carrots".
+ * @property {Boolean} done - Whether the subtask is complete.
+ * @property {Number} rank - Rank within parent task.
+ */
+```
+
+# Categories (and projects)
+
+```javascript
+/**
+ * @typedef {Object} Task
+ * @property {String} _id
+ * @property {String} title - The category/project's title, like "Work".
+ * @property {String} type - Either "project" or "category".
+ * @property {Number} updatedAt - Date.now() when updated.  This includes adding a task.
+ * @property {Number} workedOnAt - Date.now() when last worked on.  That means completing a task within it.
+ * @property {String} parentId - ID of parent project or category, or "unassigned" or "root".
+ * @property {Number} rank - Sort rank within parent.
+ * @property {Number} dayRank - Sort rank within day.
+ * @property {String} day - Schedule date or null/undefined. Only projects can be scheduled.  Why not "unassigned" like tasks?  Originally projects couldn't be scheduled.
+ * @property {String} firstScheduled - Which day the project was first assigned to, formatted as "YYYY-MM-DD" or "unassigned" if it was never scheduled yet. Used to calculate how many !!! in procrastination strategy.
+ * @property {String} dueDate - Date when project is due, formatted as "YYYY-MM-DD".
+ * @property {Number} timeEstimate - How long the user thinks the project will take, in ms. When shown in Marvin this is added to the child tasks' time estimates.
+ * @property {String} startDate - When this task can be started, formatted as "YYYY-MM-DD".
+ * @property {String} endDate - When this task should be completed (soft deadline), formatted as "YYYY-MM-DD".
+ * @property {String} plannedWeek - Which week the task is planned for. Date of the Monday of the week (Mon-Sun) "YYYY-MM-DD"
+ * @property {String} plannedMonth - Which month the task is planned for. "YYYY-MM"
+ * @property {String} sprintId - The project's sprint. Not used yet.
+ * @property {Boolean} done - Whether the project has been marked as done.
+ * @property {String} doneDate - If done, then this was the date the project/subproject (previously called milestone) was finished.
+ * @property {String} priority - Project only: one of "low", "mid", or "high". Used when priorities strategy is enabled. Why not isStarred like tasks? These used to be different strategies.
+ * @property {String} color - Color chosen by clicking icon in master list "#222222" (rrggbb).
+ * @property {String} icon - Icon chosen by clicking icon in master list.
+ * @property {String} note - note for "notes" strategy.
+ * @property {Boolean} recurring - True if it's a recurring project.
+ * @property {String} recurringTaskId - ID of RecurringTask creator.
+ * @property {Boolean} echo - True if created by RecurringTask with type="echo".
+ * @property {Boolean} isFrogged - True if this project has been frogged for eatThatFrog. 1=normal, 2=baby, 3=monster.
+ * @property {String} reviewDate - Date when user wants to review a project.
+ */
+```
