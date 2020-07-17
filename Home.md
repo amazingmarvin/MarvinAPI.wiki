@@ -14,6 +14,12 @@ Marvin also has its own API:
 
 [Get started with Marvin API](https://github.com/amazingmarvin/MarvinAPI/wiki/Marvin-API).
 
+# Webhooks
+
+Webhooks are used to notify your service that something happened in Marvin.  This might be useful for creating web integrations or for starting the disco light whenever you complete a project.
+
+COMING SOON.
+
 # Stability
 
 Marvin's API and data formats are subject to change.  Each API endpoint is marked with a rough estimate of how stable it is.  I will try not to break things, but it's hard to predict future developments!
