@@ -22,9 +22,9 @@ Marvin's API and data formats are subject to change.  Each API endpoint is marke
 
 Don't share your credentials as they will give others access to your data.  The `API_TOKEN` is safer to share since it only allows others to create tasks on your behalf.  But still, only share it with those you trust not to abuse it as the creation of many tasks could cause your Marvin to run very slowly, or could cause your account to be restricted due to perceive abuse.
 
-To access your couchdb database, use the credentials found in the API strategy.  You can also find them [here](https://app.amazingmarvin.com?api).
+To access your couchdb database, use the credentials found in the API strategy.  You can also find them [here](https://app.amazingmarvin.com/pre?api).
 
-To access Marvin's growing API surface, use the `API_TOKEN` or `FULL_ACCESS_TOKEN` found in the API strategy.  You can also find it [here](https://app.amazingmarvin.com?api).  The `API_TOKEN` only lets you create new tasks, whereas 
+To access Marvin's growing API surface, use the `API_TOKEN` or `FULL_ACCESS_TOKEN` found in the API strategy.  You can also find it [here](https://app.amazingmarvin.com/pre?api).  The `API_TOKEN` only lets you create new tasks, whereas 
 
 # Rate limits
 
