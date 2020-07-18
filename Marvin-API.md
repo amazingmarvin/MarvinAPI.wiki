@@ -2,7 +2,7 @@ Use Marvin's API to access data that doesn't live in your user database, or for 
 
 # Basic structure
 
-Marvin's API involves GET and POST requests to `https://serv.amazingmarvin.com/api/:endpoint`.  POST bodies are encoded as JSON.
+Marvin's API involves GET and POST requests to `https://serv.amazingmarvin.com/api/:endpoint`.  POST bodies and most responses are encoded as JSON.
 
 # Credentials
 
