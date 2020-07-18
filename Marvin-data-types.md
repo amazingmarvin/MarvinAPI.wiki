@@ -114,3 +114,36 @@ When you access or modify the data from your database, you can use the following
  * @property {String} reviewDate - Date when user wants to review a project.
  */
 ```
+
+# Labels
+
+```javascript
+/**
+ * @typedef {Object} Label
+ * @property {String} _id - Unique ID like "qoq4xtw653fGv", used in task.labelIds array
+ * @property {String} title - Label name like "quick"
+ * @property {String} groupId - ID of label group (see below)
+ * @property {Number} createdAt - Date.now() when created, like 1595057624899
+ * @property {String} color - Label color, like "#29224a"
+ * @property {String} icon - Label icon, like "inbox"
+ * @property {String} showAs - One of "text", "icon", or "both".
+ * @property {Boolean} isAction - If true, then this is an action label. Removing the label creates a task.
+ * @property {Boolean} isHidden - If true, then this label won't show in task/project metadata.  Still useful for smart lists, etc.
+ */
+```
+
+# Label Groups
+
+```javascript
+/**
+ * @typedef {Object} LabelGroup
+ * @property {String} _id - Unique ID like "qoq4xtw653fGv", used in label.groupId
+ * @property {String} title - Group name like "Example group"
+ * @property {Number} rank - Like 1, order within label organizer
+ * @property {Number} createdAt - Date.now() when created, like 1595057624899
+ * @property {Boolean} isExclusive - If true, then a task/project can only have one label from this group at a time
+ * @property {String} color - Label color, like "#29224a"
+ * @property {String} icon - Label icon, like "inbox"
+ * @property {Boolean} isMenu - No longer used.  Use hover button strategy settings instead.
+ */
+```
