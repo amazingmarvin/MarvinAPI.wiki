@@ -68,6 +68,27 @@ See [[Marvin data types]] for documentation about how these fields work.
 
 You can also create a project with a POST request.  Use the `addTask` API above and put "p: " or "project: " at the start of the task title.
 
+## Read any doc
+
+With the `fullAccessToken` you can GET any individual document in the couchdb database by ID.
+
+```
+GET /api/doc?id=strategySettings.labelSettings.groups
+X-Full-Access-Token: ABC
+=>{
+  "qoq4xtw653fGv": {
+    "_id": "qoq4xtw653fGv",
+    "title": "Example group",
+    "rank": 1,
+    "createdAt": 1595057624899,
+    "isExclusive": true,
+    "color": "#29224a",
+    "icon": "inbox"
+  },
+  ...
+}
+```
+
 ## Get the currently tracked task (stable)
 
 ```
@@ -101,7 +122,7 @@ X-API-Token: XYZ
 
 ## Get a list of all categories (stable)
 
-You can access a list of all your categories with a GET request.  See [Categories](https://github.com/amazingmarvin/MarvinAPI/wiki/Marvin-data-types#categories-and-projects) for documentation of the data format.
+You can access a list of all your categories with a GET request.  See [[Categories|Marvin data types#categories-and-projects]] for documentation of the data format.
 
 ```
 GET /api/categories
@@ -121,16 +142,6 @@ X-API-Token: XYZ
 [{ "_id": "abcdefg1234", "title": "quick", "color": "#f0a0a0", "icon": "tag", "groupId": "5421fabcdae" }, ...]
 ```
 
-The label groups can be found by reading the sync database document `profile.strategySettings.labelSettings.groups`:
+The label groups can be found by [reading the sync database document](#Read any doc) `profile.strategySettings.labelSettings.groups`.
 
-```javascript
-[{
-  "_id": "qoq4xtw653fGv",
-  "title": "Example group",
-  "rank": 1,
-  "createdAt": 1595057624899,
-  "isExclusive": true,
-  "color": "#29224a",
-  "icon": "inbox"
-}, ...]
-```
+See [[documentation for labels and label groups|Marvin data types#Labels]]
