@@ -75,7 +75,8 @@ With the `fullAccessToken` you can GET any individual document in the couchdb da
 ```
 GET /api/doc?id=strategySettings.labelSettings.groups
 X-Full-Access-Token: ABC
-=>{
+=>
+{
   "qoq4xtw653fGv": {
     "_id": "qoq4xtw653fGv",
     "title": "Example group",
