@@ -15,6 +15,7 @@ Accidentally exposed an `API_TOKEN`?  You can get rotate your credentials in the
 # Endpoints
 
 ## Test credentials
+> stable
 
 You can test whether your credentials are correct with a POST:
 
