@@ -25,7 +25,8 @@ X-API-Token: XYZ
 "OK"
 ```
 
-## Create a task (stable)
+## Create a task
+> stable
 
 You can quickly create a task with a POST request:
 
@@ -64,11 +65,13 @@ The title will be processed similar to autocompletion within Marvin.  So if you 
 
 See [[Marvin data types]] for documentation about how these fields work.
 
-## Create a project (stable, but new endpoint will be added)
+## Create a project
+> stable, but new endpoint will be added
 
 You can also create a project with a POST request.  Use the `addTask` API above and put "p: " or "project: " at the start of the task title.
 
 ## Read any doc
+> stable
 
 With the `fullAccessToken` you can GET any individual document in the couchdb database by ID.
 
@@ -90,7 +93,8 @@ X-Full-Access-Token: ABC
 }
 ```
 
-## Get the currently tracked task (stable)
+## Get the currently tracked task
+> stable, but will be extended to include how long tracked
 
 ```
 GET /api/trackedItem
@@ -103,7 +107,8 @@ X-API-Token: XYZ
 }
 ```
 
-## Get tasks and projects scheduled today (including rollover/auto-schedule due items if enabled) (stable, but improvements coming)
+## Get tasks and projects scheduled today (including rollover/auto-schedule due items if enabled)
+> stable, but improvements coming
 
 ```
 GET /api/todayItems
@@ -112,7 +117,8 @@ X-API-Token: XYZ
 [...]
 ```
 
-## Get tasks and projects that are due today (stable, but improvements coming)
+## Get tasks and projects that are due today
+> stable, but improvements coming
 
 ```
 GET /api/dueItems
@@ -121,7 +127,8 @@ X-API-Token: XYZ
 [...]
 ```
 
-## Get a list of all categories (stable)
+## Get a list of all categories
+> stable
 
 You can access a list of all your categories with a GET request.  See [[Categories|Marvin data types#categories-and-projects]] for documentation of the data format.
 
@@ -132,7 +139,8 @@ X-API-Token: XYZ
 [{ "_id": "a4123412", "title": "Work", "parentId": "root", "color": "#4184a0", ... }, ...]
 ```
 
-## Get a list of all labels (stable)
+## Get a list of all labels
+> stable
 
 Get a list of all labels, in their sort order (used in sort by label).
 
