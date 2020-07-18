@@ -64,7 +64,7 @@ X-API-Token: XYZ
 
 The title will be processed similar to autocompletion within Marvin.  So if you use "Example task +today", then the task will be scheduled for today and " +today" will be removed from the title.  If you put "#Parent Category" or "@label1 @label2" in the title, they will be resolved to their IDs when you open Marvin.
 
-See [[Marvin data types]] for documentation about how these fields work.
+See [[Marvin data types]] for documentation about how these fields work.  Only the above fields are consumed by this API.  If you want to set other fields, [[add directly to the couchdb|Database access]].
 
 ## Create a project
 > stable, but new endpoint will be added
