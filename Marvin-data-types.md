@@ -148,3 +148,15 @@ When you access or modify the data from your database, you can use the following
  * @property {Boolean} isMenu - No longer used.  Use hover button strategy settings instead.
  */
 ```
+
+# Time Tracking
+
+The master for time tracking data is the account database at serv.amazingmarvin.com, not the couchdb database. But this data is cached in `task.times` (in the couchdb database) whenever you stop time tracking or mark the task done.
+
+```javascript
+/**
+ * @property {Number[]} task.times - Array of Date.now() when time tracking started (odd indexes) and stopped (even indexes).  Updated when time tracking stops and when the task is marked done (or when manually edited by user).
+ */
+```
+
+Basically the current unix timestamp (in milliseconds) is appended to this array whenever you start and stop time tracking.  So if an odd number of numbers are in the array, this should be the task you are currently tracking.  If you add up the difference between each consecutive pair of numbers, you should get the total time track duration of the task, in milliseconds.
