@@ -155,3 +155,31 @@ X-API-Token: XYZ
 The label groups can be found by [reading the sync database document](#Read any doc) `profile.strategySettings.labelSettings.groups`.
 
 See [[documentation for labels and label groups|Marvin data types#Labels]]
+
+## Start/stop time tracking
+
+You can use the `/api/track` endpoint to start or stop time tracking a task by its ID
+
+```
+POST /api/track
+POST /api/time # alias you can use if "track" is in a browser extension blacklist
+API-TOKEN: XYZ
+{
+ taskId: "abc",
+ action: "START", // or "STOP"
+}
+=>
+{
+ startId: "abc",
+ startTimes: [1595791080814],
+ stopId: "xyz", // or null
+ stopTimes: [1595791066096, 1595791080814],
+ issues: ["Wanted to..."],
+}
+```
+
+NOTE: you are responsible for updating the stopped task's duration and times! Otherwise Marvin's UI will be missing data in some places. How to update? [[Updating documents]]
+
+See [[Marvin data types#Tasks]] for documentation about duration and times.
+
+See [[Marvin data types#Time Tracking]] for more documentation about how time tracking times are stored.
