@@ -21,6 +21,7 @@ When you access or modify the data from your database, you can use the following
  * @property {Boolean} done - True if this task has been completed.
  * @property {Number|null} completedAt - Date.now() when this task was completed.
  * @property {Number} duration - How long the user worked on this task (in ms). As of 1.18.0, only set when the task is done.
+ * @property {Number[]} times - Array of Date.now() when time tracking started (odd indexes) and stopped (even indexes).  Updated when time tracking stops and when the task is marked done (or when manually edited by user).
  * @property {Number} firstTracked - When this task was first tracked (Date.now()).
  * @property {Number} doneAt - When this task was completed (Date.now()).
  * @property {Boolean} isReward - True if this task is a reward task.
