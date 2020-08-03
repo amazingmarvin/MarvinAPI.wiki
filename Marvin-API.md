@@ -27,9 +27,11 @@ X-API-Token: XYZ
 ```
 
 ## Create a task
-> stable
+> stable, but new document's _id and _rev will be included in the response in the future
 
 You can quickly create a task with a POST request:
+
+Note: send actual JSON. The following has inline documentation.
 
 ```
 POST /api/addTask
@@ -65,6 +67,12 @@ X-API-Token: XYZ
 The title will be processed similar to autocompletion within Marvin.  So if you use "Example task +today", then the task will be scheduled for today and " +today" will be removed from the title.  If you put "#Parent Category" or "@label1 @label2" in the title, they will be resolved to their IDs when you open Marvin.
 
 See [[Marvin data types]] for documentation about how these fields work.  Only the above fields are consumed by this API.  If you want to set other fields, [[add directly to the couchdb|Database access]].
+
+Working sample code (just change the API token):
+
+```sh
+curl -H 'X-API-Token: test' -XPOST -d '{"title": "Example API task +today"}' localhost:12080/api/addTask 
+```
 
 ## Create a project
 > stable, but new endpoint will be added
@@ -104,7 +112,7 @@ X-API-Token: XYZ
 {
   "_id": "a12345",
   "db": "Tasks",
-  "title": "Work 30m on homework",
+  "title": "Work 30m on homework"
 }
 ```
 
@@ -166,7 +174,7 @@ POST /api/time # alias you can use if "track" is in a browser extension blacklis
 API-TOKEN: XYZ
 {
  taskId: "abc",
- action: "START", // or "STOP"
+ action: "START"
 }
 =>
 {
@@ -177,6 +185,8 @@ API-TOKEN: XYZ
  issues: ["Wanted to..."],
 }
 ```
+
+Valid actions are `"START"` and `"STOP"`.
 
 NOTE: you are responsible for updating the stopped task's duration and times! Otherwise Marvin's UI will be missing data in some places. How to update? [[Updating documents]]
 
