@@ -79,6 +79,10 @@ curl -H 'X-API-Token: test' -XPOST -d '{"title": "Example API task +today"}' loc
 
 You can also create a project with a POST request.  Use the `addTask` API above and put "p: " or "project: " at the start of the task title.
 
+```sh
+​curl -H 'X-API-Token: test' -XPOST -d '{"title": "p: Example API project +today"}' localhost:12080/api/addTask
+```
+
 ## Read any doc
 > stable
 
