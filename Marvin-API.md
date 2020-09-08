@@ -249,3 +249,53 @@ NOTE: you are responsible for updating the stopped task's duration and times! Ot
 See [[Marvin data types#Tasks]] for documentation about duration and times.
 
 See [[Marvin data types#Time Tracking]] for more documentation about how time tracking times are stored.
+
+## Claiming reward points
+
+Completed a task or celebrating something? Claim some reward points.
+
+```
+POST /api/claimRewardPoints
+{
+  "points": 1.5,
+  "itemId": "an2m1n213ml", // Task ID or "MANUAL" for manual point reward
+  "date": "2020-09-08", // Used to track points today
+  "op": "CLAIM",
+}
+=> user profile
+```
+
+## Unclaiming reward points
+
+User error? Task marked incomplete? Unclaim the reward points.
+
+```
+POST /api/unclaimRewardPoints
+{
+  "itemId": "an2m1n213ml", // Which itemId to undo (determines how many points)
+  "date": "2020-09-08", // Used to track points today
+  "op": "UNCLAIM",
+}
+=> user profile
+```
+
+## Spending reward points
+
+```
+POST /api/spendRewardPoints
+{
+  "points": 2.5,
+  "date": "2020-09-08", // Used to track points spent today
+  "op": "SPEND",
+}
+=> user profile
+```
+
+## Reset reward points
+
+Permanently deletes earn/spend history and resets reward points to 0.
+
+```
+POST /api/resetRewardPoints
+=> user profile
+```
