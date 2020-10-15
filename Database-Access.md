@@ -29,3 +29,50 @@ Each item has `db` which tells you what type of item it is.  Here is a list of a
 # Other attributes
 
 For documentation of these item types, see [[Marvin data types]].
+
+# Understanding conflicts
+
+Pouchdb/couchdb has lots of advantages! But has certain disadvantages too. The fact that it's a many-master system has both advantages and disadvantages. It allows Marvin to work offline, but it also means the conflicts are very much possible. For each "document" (think task/project/savedItem/etc.), there is a tree of revisions (versions). Ideally this tree looks like:
+
+```
+v.1
+ |
+v.2
+ |
+v.3
+```
+
+But let's say that two of your devices have `v.3` of a document, and then go offline and make separate edits. Then after they sync back together, the tree will look like this:
+
+
+```
+     v.1
+      |
+     v.2
+      |
+     v.3
+    /   \
+  v.4   v.5
+```
+
+Perhaps you changed the due date on one computer and whether it's starred on another.
+
+```
+v.3: due today, not starred
+v.4: due tomorrow, not starred
+v.5: due today, starred
+```
+
+Since all nodes (computers) are "masters", a version is an entire copy of the document, not just a change applied to some master copy on the central server.
+
+## How does Marvin resolve conflicts?
+
+When Marvin finds conflicts like v.4 and v.5 above, it applies a simple conflict resolution algorithm to decide what to show within Marvin. Items in Marvin's database have a `fieldUpdates` object. This object is modified each time Marvin edits a field with the current unix timestamp (in milliseconds) when the change was made. Then all of the conflicting documents are merged together with the most recently changed field winning. In the above example Marvin would create a document that's due tomorrow and starred.
+
+## How to avoid conflicts?
+
+* Do a sync before you change documents
+* Use Marvin's public API to change documents
+* Don't work in Marvin while offline
+
+But it could always happen, so make sure you update `fieldUpdates` if you use the direct database access! And make sure your computer's clock is correct.
