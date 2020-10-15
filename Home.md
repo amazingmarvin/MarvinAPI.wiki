@@ -16,13 +16,13 @@ Marvin also has its own API:
 * potentially easier to use than the couchdb API
 * possible from javascript/bookmarklets due to CORS
 
-[[Get started with Marvin API|Marvin API]]
+[[Get started with Marvin API|Marvin API]].
 
 # Webhooks
 
 Webhooks are used to notify your service that something happened in Marvin.  This might be useful for creating web integrations or for starting the disco light whenever you complete a project.
 
-[[Get started with Webhooks|Webhooks]]
+[[Get started with Webhooks|Webhooks]].
 
 # Stability
 
