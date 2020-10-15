@@ -167,6 +167,7 @@ Timers don't live in Marvin's database, just in its app state. But knowing the s
 
 ## Regular timers
 
+```javascript
 /**
  * A timer starts with elapsed=0 and progress=0 and runs up to elapsed=duration
  * and progress=1.
@@ -179,10 +180,11 @@ Timers don't live in Marvin's database, just in its app state. But knowing the s
  * @property {Number} beepCount - How many times this task should beep.
  * @property {Boolean} done - Set to true when the timer has finished.
  */
-
+```
 
 ## Hourglass timers
 
+```javascript
 /**
  * A tomato timer starts with elapsed=0, progress=0, and isWork=true. Once
  * elapsed runs up to workDuration and progress up to 1, then elapsed and
@@ -199,3 +201,4 @@ Timers don't live in Marvin's database, just in its app state. But knowing the s
  * @property {Boolean} isWork - Set to true during the work session, then false during the break session.
  * @property {Boolean} done - Set to true when the work session and break are both completed. If repeat, then only set to true when ALL work sessions and breaks are completed.
  */
+```
