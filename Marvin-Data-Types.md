@@ -182,7 +182,7 @@ Timers don't live in Marvin's database, just in its app state. But knowing the s
  */
 ```
 
-## Hourglass timers
+## Tomato timers
 
 ```javascript
 /**
