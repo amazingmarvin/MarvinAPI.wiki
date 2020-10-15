@@ -1,0 +1,39 @@
+Webhooks were introduced in 1.56.0 (October 2020).
+
+# What is a webhook?
+
+Configure webhooks to have Marvin contact your server when certain actions are taken within Marvin. You could, for example, build a system that uses Marvin's API to create a task within Marvin when an order on your e-commerce store comes in, then once you've prepared the package and marked the task done, a webhook in Marvin contacts your print server to print a barcode and address label.
+
+# Webhook configuration
+
+Go to the API strategy settings in Marvin to set up Webhooks. You can also create them using the API by editing the array in `profile.strategySettings.webhooks`.
+
+Webhooks have:
+* `type` - (one of `"add"`, `"edit"`, `"markDone"`, `"delete"`, `"startTracking"`, `"stopTracking"`, `"addTimer"`, `"pauseTimer"`, `"resumeTimer"`, `"stopTimer"`, `"enterTimeBlock"`, `"exitTimeBlock"`)
+* `smartListId` - A smart list, label, or project that can be used to filter which tasks/projects trigger the webhook. In other words, if this is set, then when a task or project is added, edited, marked done, or deleted, (or a task starts tracking or stops tracking), it is first checked against the smart list/label/project.
+* `method` - One of `"GET"`, `"POST"`, or `"PUT"`. JSON data is sent for `"POST"` and `"PUT"` requests (in the request body), and encoded as query params for `"GET"`, like `"yourwebhook.com/endpoint?title=example&dueDate=2020-10-15"`
+* `url` - The entire API endpoint, like `"https://example.com:8080/api/v2/marvinTask"`.
+* `headers` - Any additional headers you want Marvin to send. Perhaps an authentication header.
+
+## Types
+
+* `"add"` - Triggered when a task or project is added (if it matches the given smart list (if any) on creation). Not triggered for categories or other items. The entire task/project object is sent.
+* `"edit"` - Triggered when a task or project is edited. The entire task is object sent for your convenience, along with an extra field `setter` object like `{ "dueDate": "2020-10-15" }` if it was the due date that changed. This is not sent when `"done"` is set to `true`! Use the `"markDone"` webhook for that. It will, however, be sent when `"done"` is set to `false`. If this webhook is configured with a `smartListId`, then the smart list/label/category is only checked AFTER the change.
+* `"markDone"` - Triggered when a task or project is marked as done. The entire task/project object is sent.
+* `"delete"` - Triggered when a task or project is deleted. The entire task/project is sent.
+* `"startTracking"` - Triggered when you start tracking a task. The entire task object is sent.
+* `"stopTracking"` - Triggered when you stop tracking a task. The entire task object is sent, including the newly updated `"times"` and `"duration"` fields.
+* `"addTimer"` - Triggered when you start a timer or tomato work session. The entire timer object is sent.
+* `"pauseTimer"` - Triggered when you pause a timer or tomato work session. The entire timer object is sent.
+* `"resumeTimer"` - Triggered when you unpause a timer or tomato work session. The entire timer object is sent.
+* `"stopTimer"` - Triggered when you delete a timer or when it expires. The entire timer object is sent.
+
+# Technical details
+
+To prevent Marvin from being a DOS machine, webhooks are sent as AJAX requests from the client. That means that your target server needs to configure CORS. If this turns out to be a major inconvenience, this could be improved in the future. Go ahead and file an issue on github if you feel this would be worthwhile.
+
+# FAQ
+
+## How do webhooks work with the rest of the API?
+
+If you add/change tasks/projects using Marvin's API (be it with direct database access or Marvin's public API, you are responsible for calling any applicable webhooks).
