@@ -22,7 +22,7 @@ Marvin also has its own API:
 
 Webhooks are used to notify your service that something happened in Marvin.  This might be useful for creating web integrations or for starting the disco light whenever you complete a project.
 
-COMING SOON.
+[[Get started with Webhooks|Webhooks]]
 
 # Stability
 
