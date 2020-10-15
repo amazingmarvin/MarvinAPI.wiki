@@ -71,8 +71,8 @@ When Marvin finds conflicts like v.4 and v.5 above, it applies a simple conflict
 
 ## How to avoid conflicts?
 
-* Do a sync before you change documents
-* Use Marvin's public API to change documents
-* Don't work in Marvin while offline
+* If possible, use Marvin's public API to change documents, since it always grabs the latest version before making a change
+* If you use direct database access, grab the latest version before making a change
+* Avoid working in Marvin while offline or before the first sync has completed
 
 But it could always happen, so make sure you update `fieldUpdates` if you use the direct database access! And make sure your computer's clock is correct.
