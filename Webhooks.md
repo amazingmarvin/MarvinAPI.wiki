@@ -1,8 +1,8 @@
 Webhooks were introduced in 1.56.0 (October 2020).
 
-# What is a webhook?
+# What is a Webhook?
 
-Configure webhooks to have Marvin contact your server when certain actions are taken within Marvin. You could, for example, build a system that uses Marvin's API to create a task within Marvin when an order on your e-commerce store comes in, then once you've prepared the package and marked the task done, a webhook in Marvin contacts your print server to print a barcode and address label.
+Configure Webhooks to have Marvin contact your server when certain actions are taken within Marvin. You could, for example, build a system that uses Marvin's API to create a task within Marvin when an order on your e-commerce store comes in, then once you've prepared the package and marked the task done, a Webhook in Marvin contacts your print server to print a barcode and address label.
 
 # Webhook configuration
 
@@ -30,10 +30,10 @@ Webhooks have:
 
 # Technical details
 
-To prevent Marvin from being a DOS machine, webhooks are sent as AJAX requests from the client. That means that your target server needs to configure CORS. If this turns out to be a major inconvenience, this could be improved in the future. Go ahead and file an issue on github if you feel this would be worthwhile.
+To prevent Marvin from being a DOS machine, Webhooks are sent as AJAX requests from the client. That means that your target server needs to configure CORS. If this turns out to be a major inconvenience, this could be improved in the future. Go ahead and file an issue on github if you feel this would be worthwhile.
 
 # FAQ
 
-## How do webhooks work with the rest of the API?
+## How do Webhooks work with the rest of the API?
 
-If you add/change tasks/projects using Marvin's API (be it with direct database access or Marvin's public API, you are responsible for calling any applicable webhooks).
+If you add/change tasks/projects using Marvin's API (be it with direct database access or Marvin's public API, you are responsible for calling any applicable Webhooks).
