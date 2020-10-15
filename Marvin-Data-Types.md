@@ -160,3 +160,42 @@ The master for time tracking data is the account database at serv.amazingmarvin.
 ```
 
 Basically the current unix timestamp (in milliseconds) is appended to this array whenever you start and stop time tracking.  So if an odd number of numbers are in the array, this should be the task you are currently tracking.  If you add up the difference between each consecutive pair of numbers, you should get the total time track duration of the task, in milliseconds.
+
+# Timers
+
+Timers don't live in Marvin's database, just in its app state. But knowing the structure may help you if you are using Marvin's timer webhooks.
+
+## Regular timers
+
+/**
+ * A timer starts with elapsed=0 and progress=0 and runs up to elapsed=duration
+ * and progress=1.
+ *
+ * @typedef {Object} Timer
+ * @property {Number} elapsed - Number of milliseconds that have elapsed so far.
+ * @property {Number} progress - Timer progress between 0 and 1.
+ * @property {Number} duration - Total timer duration in milliseconds.
+ * @property {String} taskId - The ID of the task this timer is linked to. This can happen when there's a time in the task's title, like "30m" and you click on it.
+ * @property {Number} beepCount - How many times this task should beep.
+ * @property {Boolean} done - Set to true when the timer has finished.
+ */
+
+
+## Hourglass timers
+
+/**
+ * A tomato timer starts with elapsed=0, progress=0, and isWork=true. Once
+ * elapsed runs up to workDuration and progress up to 1, then elapsed and
+ * progress are both set to 0 and isWork is set to false.
+ *
+ * @typedef {Object} TomatoTimer
+ * @property {Number} elapsed - How long into the current work or break cycle the timer is, in milliseconds.
+ * @property {Number} progress - Timer progress between 0 and 1.
+ * @property {Number} workDuration - How long the work session is, in milliseconds.
+ * @property {Number} breakDuration - How long the break is, in milliseconds.
+ * @property {Number} cycle - For repeating timers. This is 0 the first session, then 1, etc.
+ * @property {Number} repeat - The total number of repeat cycles configured.
+ * @property {Number} beepCount - How many times this task should beep.
+ * @property {Boolean} isWork - Set to true during the work session, then false during the break session.
+ * @property {Boolean} done - Set to true when the work session and break are both completed. If repeat, then only set to true when ALL work sessions and breaks are completed.
+ */
