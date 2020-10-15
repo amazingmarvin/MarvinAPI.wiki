@@ -39,3 +39,5 @@ To access Marvin's growing API surface, use the `apiToken` or `fullAccessToken` 
 # Rate limits
 
 Please do not use the API to create more than 1 item per second.  Please do not use the API to burst than 1 query each 3 seconds, nor 1440 queries per day (1 per minute).  Please do not create 1 item every second until your database is gigantic, etc.  Your API access or account may be restricted if you abuse the API.
+
+These rate limits apply both to Marvin's public API and to direct database access. Please contact support if you have further questions about rate limits or your API usage.
