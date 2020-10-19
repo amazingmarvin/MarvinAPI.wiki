@@ -46,3 +46,7 @@ Access-Control-Allow-Origin: https://app.amazingmarvin.com # use * if you want t
 ## How do Webhooks work with the rest of the API?
 
 If you add/change tasks/projects using Marvin's API (be it with direct database access or Marvin's public API, you are responsible for calling any applicable Webhooks).
+
+## Does Marvin rate limit its outgoing webhooks?
+
+Yes! Marvin will send no more than 1 Webhook per 3 seconds.
