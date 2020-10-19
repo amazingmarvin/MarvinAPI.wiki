@@ -38,7 +38,7 @@ Which headers are needed?
 ```http
 Access-Control-Allow-Methods: OPTIONS, POST # whichever methods you are using!
 Access-Control-Allow-Headers: Content-Type,... # whichever you are specifying (+ content type unless using GET)
-Access-Control-Allow-Origin: https://app.amazingmarvin.com # use * if you want to use the desktop app
+Access-Control-Allow-Origin: https://app.amazingmarvin.com # use * if you want to use the desktop or mobile app
 ```
 
 # FAQ
