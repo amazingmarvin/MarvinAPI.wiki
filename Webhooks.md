@@ -9,7 +9,7 @@ Configure Webhooks to have Marvin contact your server when certain actions are t
 Go to the API strategy settings in Marvin to set up Webhooks. You can also create them using the API by editing the array in `profile.strategySettings.webhooks`.
 
 Webhooks have:
-* `type` - (one of `"add"`, `"edit"`, `"markDone"`, `"delete"`, `"startTracking"`, `"stopTracking"`, `"addTimer"`, `"pauseTimer"`, `"resumeTimer"`, `"stopTimer"`, `"enterTimeBlock"`, `"exitTimeBlock"`)
+* `type` - (one of `"add"`, `"edit"`, `"markDone"`, `"delete"`, `"startTracking"`, `"stopTracking"`, `"addTimer"`, `"pauseTimer"`, `"resumeTimer"`, `"deleteTimer"`, "timerDone", `"enterTimeBlock"`, `"exitTimeBlock"`)
 * `smartListId` - A smart list, label, or project that can be used to filter which tasks/projects trigger the webhook. In other words, if this is set, then when a task or project is added, edited, marked done, or deleted, (or a task starts tracking or stops tracking), it is first checked against the smart list/label/project.
 * `method` - One of `"GET"`, `"POST"`, or `"PUT"`. JSON data is sent for `"POST"` and `"PUT"` requests (in the request body), and encoded as query params for `"GET"`, like `"yourwebhook.com/endpoint?title=example&dueDate=2020-10-15"`
 * `url` - The entire API endpoint, like `"https://example.com:8080/api/v2/marvinTask"`.
@@ -26,7 +26,8 @@ Webhooks have:
 * `"addTimer"` - Triggered when you start a timer or tomato work session. The entire timer object is sent.
 * `"pauseTimer"` - Triggered when you pause a timer or tomato work session. The entire timer object is sent.
 * `"resumeTimer"` - Triggered when you unpause a timer or tomato work session. The entire timer object is sent.
-* `"stopTimer"` - Triggered when you delete a timer or when it expires. The entire timer object is sent.
+* `"deleteTimer"` - Triggered when you delete a timer. The entire timer object is sent.
+* `"timerDone"` - Triggered when a timer finishes.
 
 # Technical details
 
