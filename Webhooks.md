@@ -33,6 +33,14 @@ Webhooks have:
 
 To prevent Marvin from being a DOS machine, Webhooks are sent as AJAX requests from the client. That means that your target server needs to configure CORS. If this turns out to be a major inconvenience, this could be improved in the future. Go ahead and file an issue on github if you feel this would be worthwhile.
 
+Which headers are needed?
+
+```http
+Access-Control-Allow-Methods: OPTIONS, POST # whichever methods you are using!
+Access-Control-Allow-Headers: Content-Type,... # whichever you are specifying (+ content type unless using GET)
+Access-Control-Allow-Origin: https://app.amazingmarvin.com # use * if you want to use the desktop app
+```
+
 # FAQ
 
 ## How do Webhooks work with the rest of the API?
