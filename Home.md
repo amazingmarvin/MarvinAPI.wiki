@@ -1,4 +1,4 @@
-Please read the entire Overview before diving in.
+Please read the entire Overview before diving in. I promise to keep it short!
 
 # Overview
 
