@@ -41,6 +41,8 @@ Access-Control-Allow-Headers: Content-Type,... # whichever you are specifying (+
 Access-Control-Allow-Origin: https://app.amazingmarvin.com # use * if you want to use the desktop or mobile app
 ```
 
+For more information about CORS, check out [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS).
+
 # FAQ
 
 ## How do Webhooks work with the rest of the API?
