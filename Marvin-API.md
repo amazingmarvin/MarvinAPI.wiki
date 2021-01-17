@@ -227,7 +227,7 @@ You can use the `/api/track` endpoint to start or stop time tracking a task by i
 ```
 POST /api/track
 POST /api/time # alias you can use if "track" is in a browser extension blacklist
-API-TOKEN: XYZ
+X-API-TOKEN: XYZ
 {
  taskId: "abc",
  action: "START"
@@ -256,6 +256,7 @@ Completed a task or celebrating something? Claim some reward points.
 
 ```
 POST /api/claimRewardPoints
+X-API-TOKEN: XYZ
 {
   "points": 1.5,
   "itemId": "an2m1n213ml", // Task ID or "MANUAL" for manual point reward
@@ -271,6 +272,7 @@ User error? Task marked incomplete? Unclaim the reward points.
 
 ```
 POST /api/unclaimRewardPoints
+X-API-TOKEN: XYZ
 {
   "itemId": "an2m1n213ml", // Which itemId to undo (determines how many points)
   "date": "2020-09-08", // Used to track points today
@@ -283,6 +285,7 @@ POST /api/unclaimRewardPoints
 
 ```
 POST /api/spendRewardPoints
+X-API-TOKEN: XYZ
 {
   "points": 2.5,
   "date": "2020-09-08", // Used to track points spent today
@@ -297,6 +300,7 @@ Permanently deletes earn/spend history and resets reward points to 0.
 
 ```
 POST /api/resetRewardPoints
+X-FULL-ACCESS-TOKEN: XYZ
 => user profile
 ```
 
@@ -304,6 +308,7 @@ POST /api/resetRewardPoints
 
 ```
 GET /api/kudos
+X-API-TOKEN: XYZ
 =>
 {
   "kudos": 0,
