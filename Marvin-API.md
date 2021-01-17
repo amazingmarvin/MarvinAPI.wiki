@@ -299,3 +299,15 @@ Permanently deletes earn/spend history and resets reward points to 0.
 POST /api/resetRewardPoints
 => user profile
 ```
+
+## Get Marvin Kudos info
+
+```
+GET /api/kudos
+=>
+{
+  "kudos": 0,
+  "level": 1,
+  "kudosRemaining": 350
+}
+```
