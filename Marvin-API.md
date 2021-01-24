@@ -82,7 +82,7 @@ See [[Marvin data types]] for documentation about how these fields work.  Only t
 Working sample code (just change the API token):
 
 ```sh
-curl -H 'X-API-Token: test' -XPOST -d '{"title": "Example API task +today"}' localhost:12080/api/addTask 
+curl -H 'X-API-Token: test' -XPOST -d '{"title": "Example API task +today"}' https://serv.amazingmarvin.com/api/addTask 
 ```
 
 ## Create a project
