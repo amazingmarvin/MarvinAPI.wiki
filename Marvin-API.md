@@ -6,7 +6,7 @@ Marvin's API involves GET and POST requests to `https://serv.amazingmarvin.com/a
 
 # Credentials
 
-Include an HTTP header X-API-Token using the `API_TOKEN` found [here](https://app.amazingmarvin.com/pre?api) if the endpoint requires limited access, or `FULL_ACCESS_TOKEN` also found [here](https://app.amazingmarvin.com/pre?api) if the endpoint requires full access.  The idea behind this system is that you might want to give Zapier the ability to create tasks, but not to read your data.  If there's user demand then we'll make a proper OAuth system with permissions.
+Include an HTTP header `X-API-Token` using the `API_TOKEN` found [here](https://app.amazingmarvin.com/pre?api) if the endpoint requires limited access, or the header `X-Full-Access-Token` using the `FULL_ACCESS_TOKEN` also found [here](https://app.amazingmarvin.com/pre?api) if the endpoint requires full access.  The idea behind this system is that you might want to give Zapier the ability to create tasks, but not to read your data.  If there's user demand then we'll make a proper OAuth system with permissions.
 
 ## Rotation
 
