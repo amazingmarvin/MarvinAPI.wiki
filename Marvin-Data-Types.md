@@ -202,3 +202,34 @@ Timers don't live in Marvin's database, just in its app state. But knowing the s
  * @property {Boolean} done - Set to true when the work session and break are both completed. If repeat, then only set to true when ALL work sessions and breaks are completed.
  */
 ```
+
+## Profile
+
+```
+type Profile struct {
+	UserId                  int64     `json:"userId,string"` // Your user ID, encoded as a string (since it may be more than 53 bits).
+	Email                   string    `json:"email"` // Your signup email.
+	ParentEmail             string    `json:"parentEmail"` // It's possible your account is linked with another for payment. If so this field is that account's email address.
+	EmailConfirmed          bool      `json:"emailConfirmed"` // True if you confirmed your email address
+	BillingPeriod           string    `json:"billingPeriod"` // One of "TRIAL", "MONTH", "YEAR", "ONCE", or "PAID"
+	PaidThrough             time.Time `json:"paidThrough"` // Account paid through this date.
+	IosSub                  bool      `json:"iosSub"` // True if you have a linked ios Sub
+	MarvinPoints            int       `json:"marvinPoints"` // Total Marvin kudos
+	NextMultiplier          int       `json:"nextMultiplier"` // If you complete a task, the next task might be worth more.
+	RewardPointsEarned      float64   `json:"rewardPointsEarned"` // Total rewardPoints earned by this user
+	RewardPointsSpent       float64   `json:"rewardPointsSpent"` // Total rewardPoints spent by this user
+	RewardPointsEarnedToday float64   `json:"rewardPointsEarnedToday"` // Points earned today; based on Date provided by user when claiming/spending
+	RewardPointsSpentToday  float64   `json:"rewardPointsSpentToday"` // Points spent today; based on Date provided by user when claiming/spending
+	RewardPointsLastDate    string    `json:"rewardPointsLastDate"` // Date like "2020-08-25"; changes when the user claims/spends points; used to figure out whether RewardPointsEarned/SpentToday still valid
+	Tomatoes                int       `json:"tomatoes"` // Lifetime work timers completed
+	TomatoesToday           int       `json:"tomatoesToday"` // Work timers completed today. Check tomatoDate to see if it's actually still today.
+	TomatoTime              int64     `json:"tomatoTime"` // Lifetime tomato work time (in ms)
+	TomatoTimeToday         int64     `json:"tomatoTimeToday"` // Work time (in ms) today. Check tomatoDate to see if it's actually still today.
+	TomatoDate              string    `json:"tomatoDate"` // Date like "2020-09-29". Changes when the user adds a tomato.
+	DefaultSnooze           int       `json:"defaultSnooze"` // Default snooze duration, in minutes. 0=use default of 5 minutes
+	DefaultAutoSnooze       bool      `json:"defaultAutoSnooze"` // Whether to autoSnooze by default. Defaults to false.
+	DefaultOffset           int       `json:"defaultOffset"` // Default reminder offset, in minutes. Defaults to 0 which is to remind at the task time
+	CurrentVersion          string    `json:"currentVersion"` // Current front-end version
+	SignupAppVersion        string    `json:"signupAppVersion"` // The current Marvin version when you signed up
+}
+```
