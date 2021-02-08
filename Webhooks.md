@@ -9,7 +9,7 @@ Configure Webhooks to have Marvin contact your server when certain actions are t
 Go to the API strategy settings in Marvin to set up Webhooks. You can also create them using the API by editing the array in `profile.strategySettings.webhooks`.
 
 Webhooks have:
-* `type` - (one of `"add"`, `"edit"`, `"markDone"`, `"delete"`, `"startTracking"`, `"stopTracking"`, `"addTimer"`, `"pauseTimer"`, `"resumeTimer"`, `"deleteTimer"`, "timerDone")
+* `type` - (one of `"add"`, `"edit"`, `"markDone"`, `"delete"`, `"startTracking"`, `"stopTracking"`, `"addTimer"`, `"pauseTimer"`, `"resumeTimer"`, `"deleteTimer"`, `"timerDone"`, `"addHabit"`, `"editHabit"`, `"recordHabit"`, `"deleteHabit"`)
 * `smartListId` - A smart list, label, or project that can be used to filter which tasks/projects trigger the webhook. In other words, if this is set, then when a task or project is added, edited, marked done, or deleted, (or a task starts tracking or stops tracking), it is first checked against the smart list/label/project.
 * `method` - One of `"GET"`, `"POST"`, or `"PUT"`. JSON data is sent for `"POST"` and `"PUT"` requests (in the request body), and encoded as query params for `"GET"`, like `"yourwebhook.com/endpoint?title=example&dueDate=2020-10-15"`
 * `url` - The entire API endpoint, like `"https://example.com:8080/api/v2/marvinTask"`.
@@ -28,6 +28,10 @@ Webhooks have:
 * `"resumeTimer"` - Triggered when you unpause a timer or tomato work session. The entire timer object is sent.
 * `"deleteTimer"` - Triggered when you delete a timer. The entire timer object is sent.
 * `"timerDone"` - Triggered when a timer finishes.
+* `"addHabit"` - Triggered when a Habit is created. The entire Habit document, including its new ID, is sent in the POST body.
+* `"editHabit"` - Triggered when a Habit is edited (rename, undo, edit history, change metadata). The *old* version of the document is sent in the POST body, along with `setter` which is an object with key value pairs of what changed. So if you rename a habit from "A" to "B", the POST body will look like `{ "title": "A", ..., "setter": { "title": "B" } }`
+* `"recordHabit"` - Triggered when a Habit is recorded. The *old* version of the document is sent in the POST body, along with `record` which is an object with `value` (the recorded value) and `time` (the `Date.now()` unix millisecond timestamp of the recording).
+* `"deleteHabit"` - Triggered when a Habit is deleted. The entire Habit document is sent in the POST body, along with an extra field `_deleted=true`.
 
 # Technical details
 
