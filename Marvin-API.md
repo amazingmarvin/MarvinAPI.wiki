@@ -316,3 +316,19 @@ X-API-TOKEN: XYZ
   "kudosRemaining": 350
 }
 ```
+
+## Me
+
+Retrieve some information about your account.
+
+```
+GET /api/me
+X-API-Token: XYZ
+=>
+{
+  "email": "test@amazingmarvin.com",
+  ...
+}
+```
+
+See [[Marvin Data Types#Profile]] for documentation on which fields are available and what they mean.
