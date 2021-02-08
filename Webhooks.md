@@ -17,7 +17,7 @@ Webhooks have:
 
 ## Types
 
-* `"add"` - Triggered when a task or project is added (if it matches the given smart list (if any) on creation). Not triggered for categories or other items. The entire task/project object is sent.
+* `"add"` - Triggered when a task or project is added (if it matches the given smart list (if any) on creation). Not triggered for categories or other items. The entire task/project object is sent in the request body (or query params when using GET method).
 * `"edit"` - Triggered when a task or project is edited. The entire task is object sent for your convenience, along with an extra field `setter` object like `{ "dueDate": "2020-10-15" }` if it was the due date that changed. This is not sent when `"done"` is set to `true`! Use the `"markDone"` webhook for that. It will, however, be sent when `"done"` is set to `false`. If this webhook is configured with a `smartListId`, then the smart list/label/category is only checked AFTER the change.
 * `"markDone"` - Triggered when a task or project is marked as done. The entire task/project object is sent.
 * `"delete"` - Triggered when a task or project is deleted. The entire task/project is sent.
