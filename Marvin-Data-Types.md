@@ -71,12 +71,16 @@ When you access or modify the data from your database, you can use the following
 
 # Subtasks
 
+Subtasks live directly within the Task document in an object where the key is the ID of the Subtask, and its value is an Object with the following shape:
+
 ```javascript
 /**
  * @typedef {Object} Subtask
+ * @property {String} _id - The subtask's unique ID, which is the same as the key in the task's "subtasks" object.
  * @property {String} title - The subtask title, like "Carrots".
  * @property {Boolean} done - Whether the subtask is complete.
  * @property {Number} rank - Rank within parent task.
+ * @property {Number} timeEstimate - Subtasks can have their own duration estimates.
  */
 ```
 
