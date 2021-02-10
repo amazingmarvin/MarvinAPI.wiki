@@ -116,6 +116,10 @@ Subtasks live directly within the Task document in an Object where the key is th
 
 # Categories (and projects)
 
+Marvin has infinite nesting of categories and projects. Main categories have `parentId="root"`, and nested categories/projects have `parentId` equal to the `_id` of their parent. This storage format makes cycles and orphans a possibility, and Marvin does its best to gracefully handle these cases. If you restart Marvin then you will find orphans in your Inbox. Any orphan/cycle problems you inadvertantly create can be fixed by following [this guide](https://help.amazingmarvin.com/en/articles/4311081-fixing-category-project-cycles-and-orphans).
+
+The Inbox doesn't live inside the couchdb. Tasks and Projects that live inside the Inbox have `parentId="unassigned"`.
+
 ```javascript
 /**
  * @typedef {Object} Task
