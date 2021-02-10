@@ -84,6 +84,36 @@ Subtasks live directly within the Task document in an Object where the key is th
  */
 ```
 
+<details>
+  <summary>Example Task JSON with Subtasks</summary>
+
+```javascript
+{
+  "createdAt": 1612975446890,
+  "db": "Tasks",
+  "title": "Example task",
+  "parentId": "unassigned",
+  "day": "2021-02-10",
+  "subtasks": {
+    "3JTpZf4WnWvrK": {
+      "_id": "3JTpZf4WnWvrK",
+      "title": "Subtask 1",
+      "done": false,
+      "rank": 1
+    },
+    "eM93my8kteDMw": {
+      "_id": "eM93my8kteDMw",
+      "title": "Subtask 2",
+      "done": false,
+      "rank": 2
+    }
+  },
+  "_id": "dKG245maqNRkn58Z9SyT",
+  "_rev": "7-f2f224e38fd775ab49774cad0455559a"
+}
+```
+</details>
+
 # Categories (and projects)
 
 ```javascript
