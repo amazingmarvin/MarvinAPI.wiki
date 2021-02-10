@@ -71,7 +71,7 @@ When you access or modify the data from your database, you can use the following
 
 # Subtasks
 
-Subtasks live directly within the Task document in an object where the key is the ID of the Subtask, and its value is an Object with the following shape:
+Subtasks live directly within the Task document in an Object where the key is the ID of the Subtask, and its value is an Object with the following shape:
 
 ```javascript
 /**
