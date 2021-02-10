@@ -243,6 +243,8 @@ Timers don't live in Marvin's database, just in its app state. But knowing the s
 
 ## Profile
 
+Some basic profile information is available at the `/api/me` endpoint (see [[Marvin API#Me]])
+
 ```
 type Profile struct {
 	UserId                  int64     `json:"userId,string"` // Your user ID, encoded as a string (since it may be more than 53 bits).
