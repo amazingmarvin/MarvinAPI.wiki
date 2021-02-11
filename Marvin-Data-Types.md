@@ -53,6 +53,7 @@ When you access or modify the data from your database, you can use the following
  * @property {String} calURL - Unique URL of this task in the calendar.
  * @property {String} etag - Calendar etag to determine when an update is needed.
  * @property {String} calData - Calendar data.  This string is modified and sent to server to update when tasks in Marvin change.
+ * @property {Number} marvinPoints - How many kudos you got for this task.
  * @property {String[]} mpNotes - Notes on how Marvin awarded you kudos when you completed the task.
 
  * NEW REMINDER FORMAT
@@ -152,6 +153,8 @@ The Inbox doesn't live inside the couchdb. Tasks and Projects that live inside t
  * @property {Boolean} echo - True if created by RecurringTask with type="echo".
  * @property {Boolean} isFrogged - True if this project has been frogged for eatThatFrog. 1=normal, 2=baby, 3=monster.
  * @property {String} reviewDate - Date when user wants to review a project.
+ * @property {Number} marvinPoints - How many kudos you got for this project. Always 500.
+ * @property {String[]} mpNotes - Notes on how Marvin awarded you kudos when you completed the project. Always ["PROJECT"].
  */
 ```
 
