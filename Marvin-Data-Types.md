@@ -131,7 +131,7 @@ The Inbox doesn't live inside the couchdb. Tasks and Projects that live inside t
  * @property {String} parentId - ID of parent project or category, or "unassigned" or "root".
  * @property {Number} rank - Sort rank within parent.
  * @property {Number} dayRank - Sort rank within day.
- * @property {String} day - Schedule date or null/undefined. Only projects can be scheduled.  Why not "unassigned" like tasks?  Originally projects couldn't be scheduled.
+ * @property {String} day - Schedule date or null/undefined. Only projects can be scheduled. This might also be "unassigned", so check for both. See https://github.com/amazingmarvin/MarvinAPI/issues/11
  * @property {String} firstScheduled - Which day the project was first assigned to, formatted as "YYYY-MM-DD" or "unassigned" if it was never scheduled yet. Used to calculate how many !!! in procrastination strategy.
  * @property {String} dueDate - Date when project is due, formatted as "YYYY-MM-DD".
  * @property {Number} timeEstimate - How long the user thinks the project will take, in ms. When shown in Marvin this is added to the child tasks' time estimates.
