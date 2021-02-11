@@ -53,6 +53,7 @@ When you access or modify the data from your database, you can use the following
  * @property {String} calURL - Unique URL of this task in the calendar.
  * @property {String} etag - Calendar etag to determine when an update is needed.
  * @property {String} calData - Calendar data.  This string is modified and sent to server to update when tasks in Marvin change.
+ * @property {String[]} mpNotes - Notes on how Marvin awarded you kudos when you completed the task.
 
  * NEW REMINDER FORMAT
  * @property {String} taskTime - "HH:mm" time extracted from title
@@ -239,6 +240,36 @@ Timers don't live in Marvin's database, just in its app state. But knowing the s
  * @property {Boolean} isWork - Set to true during the work session, then false during the break session.
  * @property {Boolean} done - Set to true when the work session and break are both completed. If repeat, then only set to true when ALL work sessions and breaks are completed.
  */
+```
+
+## mpNotes values
+
+The following values are possible in the `mpNotes` array and describe how Marvin awarded you kudos when completing the task/project.
+
+```javascript
+{
+  SLOW_DOWN: { type: "Slow Down!", reason: "You hit the point cap for today. Save some for the rest of us! Try adding time estimates or tracking time if you do lots of small tasks." },
+  HIGH_WEIGHT: { type: "Good One", reason: "Great task!", modifierType: 1 },
+  DREADED: { type: "Congrats", reason: `You did something you dreaded.`, modifierType: 1 },
+  IMPORTANT: { type: "Congrats", reason: `You did something important.`, modifierType: 1 },
+  COMBO: { type: "Combo", reason: "Multiple tasks completed today.", modifierType: 1 },
+  STREAK: { type: "Streak", reason: `Tasks completed multiple days in a row!`, modifierType: 1 },
+  NO_PROC: { type: "Impressive", reason: "You didn't procrastinate :).", modifierType: 1 },
+  PROC: { type: "Oops", reason: "You procrastinated :(.", modifierType: -1 },
+  WAY_EARLY: { type: "Great", reason: "You completed the task way early!", modifierType: 1 },
+  EARLY: { type: "Great", reason: "You completed the task early!", modifierType: 1 },
+  ON_TIME: { type: "Great", reason: "You met the deadline.", modifierType: 1 },
+  MISSED_DEADLINE: { type: "Oops", reason: "You missed the deadline.", modifierType: -1 },
+  SOFT_ON_TIME: { type: "Great", reason: "You met the soft deadline.", modifierType: 1 },
+  MISSED_SOFT: { type: "Oops", reason: "You missed the soft deadline.", modifierType: 1 },
+  SHORT: { type: "Short", reason: "Nice and quick.", modifierType: 0 },
+  LONG: { type: "Long", reason: "That was a long one.", modifierType: 0 },
+  DOUBLE: { type: "Wow", reason: "Marvin smiles! 2x kudos!", modifierType: 1 },
+  TRIPLE: { type: "Wow!", reason: "Marvin winks! 3x kudos!", modifierType: 1 },
+  BONUS: { type: "Bonus", reason: "Marvin gave you 500 bonus kudos! Good tasks are most likely to get a bonus.", modifierType: 1 },
+  FROG_BONUS: { type: "Bonus", reason: "Marvin gave you 500 bonus kudos for eating the frog first!", modifierType: 1 },
+  PROJECT: { type: "Project", reason: "500 kudos for completing a project.", modifierType: 0 },
+}
 ```
 
 ## Profile
