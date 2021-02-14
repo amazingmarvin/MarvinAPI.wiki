@@ -158,6 +158,37 @@ The Inbox doesn't live inside the couchdb. Tasks and Projects that live inside t
  */
 ```
 
+## MIPs
+
+```diff
+- Warning! This will probably change in the future. 
+```
+
+<details>
+<summary>
+Click for current documentation.
+</summary>
+
+The IDs of MIPs are stored in `profile.MIP`:
+
+```javascript
+GET /api/doc?id=profile.MIP
+=>
+[
+  "afh310hf12f213",
+  "f1n02nksaljfi0",
+]
+```
+
+Notes:
+
+* Each string in this array is a project ID
+* This document might be missing if no MIPs have been added yet.
+* This document may contain completed project IDs, which are no longer considered MIPs within Marvin
+* In the future this document will be ignored and `project.mip=true` or `project.isMip=true` or something like that.
+
+</details>
+
 # Labels
 
 ```javascript
