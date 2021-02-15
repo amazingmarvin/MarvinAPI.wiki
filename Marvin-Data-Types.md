@@ -172,7 +172,7 @@ Click for current documentation.
 The IDs of MIPs are stored in `profile.MIP`:
 
 ```javascript
-GET /api/doc?id=profile.MIP
+GET /api/doc?id=MIP
 =>
 [
   "afh310hf12f213",
