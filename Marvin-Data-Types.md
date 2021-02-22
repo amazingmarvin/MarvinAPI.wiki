@@ -40,10 +40,10 @@ When you access or modify the data from your database, you can use the following
  * @property {Number} timeEstimate - How long the user thinks the task will take, in ms.
  * @property {String} note - Task note for "notes" strategy.
  * @property {String} email - Email HTML used to create note via "email" strategy.
- * @property {String} dailySection - Section used in dailyStructure.
- * @property {String} bonusSection - Section used in bonusStructure.
- * @property {String} customSection - Section used in customStructure.
- * @property {String} timeBlockSection - Section used in plannerStructure.
+ * @property {String} dailySection - Section used in dailyStructure, one of "Morning", "Afternoon", or "Evening".
+ * @property {String} bonusSection - Section used in bonusStructure, either "Bonus" or "Essential".
+ * @property {String} customSection - Section used in customStructure (ID of a custom section stored in strategySettings.customStructure).
+ * @property {String} timeBlockSection - Section used in plannerStructure (ID of a time block).
  * @property {Object.<String,Boolean>} dependsOn - ID => true. Task and project IDs of items that have to be completed before this item can be worked on.
  * @property {Boolean} backburner - Tasks created in the backburner are given this property if they don't get the backburner status from their parent. Tasks can also be in the backburner due to a label, dependency, start date, or inheritance without having backburner=true.
  * @property {String} reviewDate - Date when user wants to review a task, formatted as "YYYY-MM-DD".
