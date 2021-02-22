@@ -83,6 +83,8 @@ Subtasks live directly within the Task document in an Object where the key is th
  * @property {Boolean} done - Whether the subtask is complete.
  * @property {Number} rank - Rank within parent task.
  * @property {Number} timeEstimate - Subtasks can have their own duration estimates.
+ *
+ * Reminders as in Tasks (see above).
  */
 ```
 
