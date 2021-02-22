@@ -6,6 +6,9 @@ When you access or modify the data from your database, you can use the following
 /**
  * @typedef {Object} Task
  * @property {String} _id - The task's unique ID.  For tasks generated from recurring tasks, this is of the form `${date}-${id}` where date is YYYY-MM-DD and id is the recurring task's id.
+ * @property {Number} createdAt - Date.now() when the task was created.
+ * @property {Number} updatedAt - Date.now() when the task was last updated.
+ * @property {Number} workedOnAt - Date.now() when the task was last worked on (e.g. a subtask was completed).
  * @property {String} title - The task's title, like "Go to market".
  * @property {String} parentId - ID of parent project or category, or "unassigned".
  * @property {String} dueDate - When this project should be completed, formatted as "YYYY-MM-DD". Or null if no dueDate.
@@ -53,9 +56,24 @@ When you access or modify the data from your database, you can use the following
  * @property {String} calURL - Unique URL of this task in the calendar.
  * @property {String} etag - Calendar etag to determine when an update is needed.
  * @property {String} calData - Calendar data.  This string is modified and sent to server to update when tasks in Marvin change.
+ * @property {Number} generatedAt - Date.now() when this task was created as a recurring task instance.
+ * @property {Number} echoedAt - Date.now() when this task was created by the completion/deletion of a "repeat after X days" recurring task instance.
+ * @property {Number} deletedAt - Date.now() when this task was added to the trash.
+ * @property {Number} restoredAt - Date.now() when this task was restored from the trash.
+ * @property {Boolean} onboard - Set to true if this task is an onboarding task (i.e. one that Marvin created when the account was created).
+ * @property {Boolean} imported - Set to true if this task was imported in the Importer.
+ *
+ * Gamification
  * @property {Number} marvinPoints - How many kudos you got for this task.
  * @property {String[]} mpNotes - Notes on how Marvin awarded you kudos when you completed the task.
-
+ * @property {Number} rewardPoints - How many reward points this task awards.
+ * @property {Number} rewardId - ID of attached reward. Earned on completion.
+ *
+ * Goals
+ * @property {Boolean} g_in_GOALID - If true, then a task is in a goal. It can also be in a goal from inheritance (i.e. if parent project is in goal).
+ * @property {String} g_sec_GOALID - The ID of the section/phase of the goal this task lives in. If not given, then the task goes in the first section.
+ * @property {Number} g_rank_GOALID - The rank of the task within its goal section.
+ *
  * NEW REMINDER FORMAT
  * @property {String} taskTime - "HH:mm" time extracted from title
  * @property {Number} reminderOffset - Reminder offset, either manually set or taken from default at reminder creation.
