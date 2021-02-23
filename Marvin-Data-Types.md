@@ -326,6 +326,57 @@ The following values are possible in the `mpNotes` array and describe how Marvin
 }
 ```
 
+## Goals
+
+```javascript
+/**
+ * Habits, Tasks, and Projects are attached to goals using g_in_GOAL_ID=true,
+ * g_sec_GOAL_ID="xyz" of the section/phase they're in, and g_rank_GOAL_ID=2 to
+ * determine their sort order.
+ *
+ * @typedef {Object} Goal
+ * @property {String} _id - The goal's unique ID.
+ * @property {String} title - The goals's title, like "Reach 10MRR".
+ * @property {String} note - The goal's note.
+ * @property {Boolean} hideInDayView - If true, then don't show it in the DailyTasks GoalItems.
+ * @property {String} parentId - A goal can get a category (for grouping).
+ * @property {Number} isStarred - Priority.
+ * @property {String[]} labelIds - Labels.
+ * @property {Number} importance - How important is this Goal, 1-5 stars in Commitment Contract.
+ * @property {Number} difficulty - How difficult is this Goal, 1-5 stars in Commitment Contract.
+ * @property {String[]} motivations - Why the user wants to do this.
+ * @property {Challenge[]} challenges - What challenges does the user anticipate.
+ * @property {Boolean} committed - User clicked checkbox saying they are really committed.
+ * @property {Number} expectedTasks - Number of tasks done each week.
+ * @property {Number} expectedDuration - Number of minutes of work expected each week.
+ * @property {Number} expectedHabits - Expectation Habit success (e.g. "B-").
+ * @property {Boolean} checkIn - True if check-in enabled.
+ * @property {Number[]} checkIns - An array of numbers. Each 4 numbers determines a check-in. First the date, then the confidence 1-5, then the motivation 1-5, then how it's going 1-5.
+ * @property {String} lastCheckIn - Last check-in (YYYY-MM-DD).
+ * @property {Number} checkInWeeks - Number of weeks between check-ins.
+ * @property {String} checkInStart - First check-in (YYYY-MM-DD).
+ * @property {Object[]} checkInQuestions - Questions user wants to answer during a check-in. An array of { _id, title }.
+ * @property {String} status - The goal's status: "backburner", "pending", "active", "done"
+ * @property {Number} startedAt - Date.now() when the goal was made "active". Fallback to createdAt since this was added after 1.58.2!
+ * @property {String} color - Color used for this goal
+ * @property {String} dueDate - When this goal should be achieved, formatted as "YYYY-MM-DD". This is null for ongoing goals.
+ * @property {Boolean} hasEnd - Whether this goal is and "End goal" (true) or Ongoing (false).
+ * @property {GoalSection[]} sections - Each goal has its own sections, and each section can have trackers, habits, and tasks/projects. Trackers/habits/tasks/projects are attached to a Goal using g_in_GOAL_ID = true and a section using g_sec_GOAL_ID. Order within section is g_rank_GOAL_ID = 2.
+ * @property {Boolean} taskProgress - If true, then task/project completion should count toward goal progress.
+ * @property {Boolean} trackerProgress_$ID - If true, then the tracker with _id=$ID is used in progress calculation.
+ *
+ * @typedef {Object} Challenge
+ * @property {String} _id
+ * @property {String} challenge
+ * @property {String} action - What user will do if challenge comes up.
+ *
+ * @typedef {Object} GoalSection
+ * @property {String} _id - ID of section.
+ * @property {String} title - Name of section.
+ * @property {String} note - The section's note.
+ */
+```
+
 ## Profile
 
 Some basic profile information is available at the `/api/me` endpoint (see [[Marvin API#Me]])
