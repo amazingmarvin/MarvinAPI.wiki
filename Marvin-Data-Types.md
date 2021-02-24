@@ -377,6 +377,41 @@ The following values are possible in the `mpNotes` array and describe how Marvin
  */
 ```
 
+## Habits
+
+```javascript
+/**
+ * @typedef {Object} Habit
+ * @property {String} _id - The habit's unique ID.
+ * @property {String} title - The habit's title, like "Drink water".
+ * @property {String} note - Rich text note.
+ * @property {String} color - Color used for icon, etc.
+ * @property {String} parentId - ID of parent project or category, or "unassigned".  null doesn't work because of pouchdb-find.
+ * @property {String[]} labelIds - IDs of labels.
+ * @property {Number} isStarred - Habits can be starred.
+ * @property {Number} isFrogged - Habits can be frogged.
+ * @property {Number} timeEstimate - Habits can have estimated durations. How long it will take to do it once.
+ * @property {String} startDate - Date ("YYYY-MM-DD", or null) when user will start tracking.
+ * @property {String} endDate - Date ("YYYY-MM-DD", or null) when user will stop tracking.
+ * @property {String} units - Custom units, like "miles" if the habit is "Run".
+ * @property {String} period - One of "day", "week", "month", "quarter", or "year".
+ * @property {Number} target - Target number for the period.
+ * @property {Boolean} isPositive - If true then we want >= target. Otherwise <= target.
+ * @property {String} recordType - Value type. Could be "boolean", "number". If "boolean", then clicking increases by 1. Otherwise you're prompted for a number.
+ * @property {Boolean} showInDayView - If true then the habit is shown in the day view.
+ * @property {Boolean} showInCalendar - If true then the habit is shown in the calendar.
+ * @property {Number[]} askOn - Which days of the week to show in the day view.
+ * @property {String} startTime - What time to start showing in the day view.
+ * @property {String} endTime - What time to stop showing in the day view.
+ * @property {String} time - Time when the habit is shown in the calendar.
+ * @property {Boolean} showAfterSuccess - If false, then hide in the day view after hitting the target for this period.
+ * @property {Boolean} showAfterRecord - If false, then hide in the day view after recording once in a day.
+ * @property {Boolean} done - Once the user feels done with a habit, they can mark it as done, i.e. archived.
+ * @property {Number[]} history - Array of [time1, val1, time2, val2, ...]
+ * @property {String} dismissed - Date ("YYYY-MM-DD") when habit was last dismissed for the day. It can be found in All Habits or Open Habits (maybe) tomorrow.
+ */
+```
+
 ## Profile
 
 Some basic profile information is available at the `/api/me` endpoint (see [[Marvin API#Me]])
