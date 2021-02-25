@@ -459,7 +459,7 @@ The following values are possible in the `mpNotes` array and describe how Marvin
 
 Some basic profile information is available at the `/api/me` endpoint (see [[Marvin API#Me]])
 
-```
+```go
 type Profile struct {
 	UserId                  int64     `json:"userId,string"` // Your user ID, encoded as a string (since it may be more than 53 bits).
 	Email                   string    `json:"email"` // Your signup email.
