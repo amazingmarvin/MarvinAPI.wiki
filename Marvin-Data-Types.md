@@ -433,6 +433,28 @@ The following values are possible in the `mpNotes` array and describe how Marvin
 // @property {Number} rank - Index in list.  This is important now that we can have two-way sync without label/parent.
 ```
 
+## Events
+```javascript
+/**
+ * @typedef {Object} Event
+ * @property {String} _id - The event's unique ID.
+ * @property {String} title - The event's title, like "Go to market".
+ * @property {Boolean} isAllDay - True for all-day items.
+ * @property {String} parentId - Imported events can live in a category.
+ * @property {String[]} labelIds - Imported events can have labels.
+ * @property {String} start - Event start as ISO string, like "2019-06-25T00:30:00.490Z".
+ * @property {Number} length - Event duration, in milliseconds.
+ * @property {String} calId - ID of Marvin calendar this event has been created from / assigned to.
+ * @property {String} calURL - Unique URL of this event in the calendar.
+ * @property {String} etag - Calendar etag to determine when an update is needed.
+ * @property {String} calData - Calendar data.  This string is modified and sent to server to update when events in Marvin change. Its format depends on the calendar provider. It's a JSON object for gcal, some other JSON object for outlook, and ICS for everything else.
+ * @property {Object} cancelDates - A lookup of YYYY-MM-DD => true, indicating dates for which this event has been deleted.
+ * @property {Object} exceptions - A lookup of YYYY-MM-DD => { etag, calData, start, title, length } (YYYY-MM-DD is originalDate!). This is when there are changes to one instance of an event.
+ * @property {String} note - A note ("description" in gcal, "DESCRIPTION" in caldav). This is HTML in gcal and outlook, and plain text in other calendars. On mobile it's shown as plain text even if the note was created as HTML, so probably in the future I'll convert to markdown and use a markdown editor everywhere in Marvin.
+ */
+
+```
+
 ## Profile
 
 Some basic profile information is available at the `/api/me` endpoint (see [[Marvin API#Me]])
