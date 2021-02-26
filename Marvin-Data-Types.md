@@ -296,7 +296,7 @@ Timers don't live in Marvin's database, just in its app state. But knowing the s
  */
 ```
 
-## mpNotes values
+# mpNotes values
 
 The following values are possible in the `mpNotes` array and describe how Marvin awarded you kudos when completing the task/project.
 
@@ -326,7 +326,7 @@ The following values are possible in the `mpNotes` array and describe how Marvin
 }
 ```
 
-## Goals
+# Goals
 
 ```javascript
 /**
@@ -377,7 +377,7 @@ The following values are possible in the `mpNotes` array and describe how Marvin
  */
 ```
 
-## Habits
+# Habits
 
 ```javascript
 /**
@@ -412,7 +412,7 @@ The following values are possible in the `mpNotes` array and describe how Marvin
  */
 ```
 
-## Calendars
+# Calendars
 
 ```javascript
 // @typedef {Object} Calendar
@@ -433,7 +433,7 @@ The following values are possible in the `mpNotes` array and describe how Marvin
 // @property {Number} rank - Index in list.  This is important now that we can have two-way sync without label/parent.
 ```
 
-## Events
+# Events
 ```javascript
 /**
  * @typedef {Object} Event
@@ -454,7 +454,7 @@ The following values are possible in the `mpNotes` array and describe how Marvin
  */
 ```
 
-## Time Blocks
+# Time Blocks
 
 Note: time blocks have `doc.db="PlannerItems"` since this feature was originally called "Planner". Similarly, time block sections come from the `"plannerStructure"` strategy.
 
@@ -475,7 +475,7 @@ Note: time blocks have `doc.db="PlannerItems"` since this feature was originally
  * @property {any} recurrence - A Calendar-specific recurrence pattern, for recurring time blocks imported from calendar sync.
 ```
 
-## Profile
+# Profile
 
 Some basic profile information is available at the `/api/me` endpoint (see [[Marvin API#Me]])
 
