@@ -452,7 +452,27 @@ The following values are possible in the `mpNotes` array and describe how Marvin
  * @property {Object} exceptions - A lookup of YYYY-MM-DD => { etag, calData, start, title, length } (YYYY-MM-DD is originalDate!). This is when there are changes to one instance of an event.
  * @property {String} note - A note ("description" in gcal, "DESCRIPTION" in caldav). This is HTML in gcal and outlook, and plain text in other calendars. On mobile it's shown as plain text even if the note was created as HTML, so probably in the future I'll convert to markdown and use a markdown editor everywhere in Marvin.
  */
+```
 
+## Time Blocks
+
+Note: time blocks have `doc.db="PlannerItems"` since this feature was originally called "Planner". Similarly, time block sections come from the `"plannerStructure"` strategy.
+
+```javascript
+ * @typedef {Object} TimeBlock
+ * @property {String} _id - The PlannerItems's unique ID.
+ * @property {String} title - The title.
+ * @property {String} date - Date formatted as "YYYY-MM-DD".
+ * @property {String} time - Time block start time formatted as "HH:mm". This makes time blocks time zone independent!
+ * @property {String} duration - Duration in minutes (determines height).
+ * @property {Boolean} isSection - Set to false to not show as a day section.
+ * @property {String} calId - ID of calendar this task has been created from / assigned to.
+ * @property {String} calURL - Unique URL of this task in the calendar.
+ * @property {String} etag - Calendar etag to determine when an update is needed.
+ * @property {String} calData - Calendar data.  This string is modified and sent to server to update when timeBlocks in Marvin change.
+ * @property {Object} cancelDates - A lookup of YYYY-MM-DD => true, indicating dates for which this time block has been deleted.
+ * @property {Object} exceptions - A lookup of YYYY-MM-DD => { etag, calData, date, title, time, duration } (YYYY-MM-DD is originalDate!).
+ * @property {any} recurrence - A Calendar-specific recurrence pattern, for recurring time blocks imported from calendar sync.
 ```
 
 ## Profile
