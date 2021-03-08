@@ -489,6 +489,7 @@ The following values are possible in the `mpNotes` array and describe how Marvin
 Note: time blocks have `doc.db="PlannerItems"` since this feature was originally called "Planner". Similarly, time block sections come from the `"plannerStructure"` strategy.
 
 ```javascript
+/**
  * @typedef {Object} TimeBlock
  * @property {String} _id - The PlannerItems's unique ID.
  * @property {String} title - The title.
@@ -503,6 +504,7 @@ Note: time blocks have `doc.db="PlannerItems"` since this feature was originally
  * @property {Object} cancelDates - A lookup of YYYY-MM-DD => true, indicating dates for which this time block has been deleted.
  * @property {Object} exceptions - A lookup of YYYY-MM-DD => { etag, calData, date, title, time, duration } (YYYY-MM-DD is originalDate!).
  * @property {any} recurrence - A Calendar-specific recurrence pattern, for recurring time blocks imported from calendar sync.
+ */
 ```
 
 # Profile
