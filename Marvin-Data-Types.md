@@ -412,6 +412,35 @@ The following values are possible in the `mpNotes` array and describe how Marvin
  */
 ```
 
+# Trackers
+
+```javascript
+/**
+ * @typedef {Object} Tracker
+ * @property {String} title - Name of the tracker.
+ * @property {String} trackerType - One of "number" or "rating".
+ * @property {Number} startValue - Initial value for "number" type.
+ * @property {Number} targetValue - Target value for "number" type.
+ * @property {Number} isCumulative - For "number" trackerType. If true, then user will be prompted to add to current value (rather than set).
+ * @property {String} units - For "number" type.
+ * @property {Number} minRating - A number, like 1, for "rating" type.
+ * @property {Number} maxRating - A number, like 5, for "rating" type.
+ * @property {Number} minLabel - Label for min rating, for "rating" type.
+ * @property {Number} maxLabel - Label for max rating, for "rating" type.
+ * @property {String} symbol - For "rating" type. Normally null when numbers are input, but user can also choose "heart" or "star".
+ * @property {String} dueDate - Deadline formatted as "YYYY-MM-DD". Only for targets which aren't in a Goal with its own dueDate.
+ * @property {String} askType - One of "n per week", "monthly".
+ * @property {Number[]} askOn - Which days of the week to ask on, like [1, 7] for Monday and Sunday. For "n per week" only.
+ * @property {Number} askDate - Day of the month when to ask. For "monthly" only.
+ * @property {Boolean} askWeekdays - If true, then only ask on weekdays (for askDate).
+ * @property {Boolean} showAfterRecord - If true, then prompt even after having recorded.
+ * @property {Boolean} startTime - If given, time in the day when user should be prompted.
+ * @property {Boolean} endTime - If given, time in the day when user should be no longer prompted.
+ * @property {Boolean} showAs - Either "graph" or "progress". The value "progress" only works if trackerType==="number".
+ * @property {Number[]} history - Array of [time1, val1, time2, val2, ...]
+ */
+```
+
 # Calendars
 
 ```javascript
