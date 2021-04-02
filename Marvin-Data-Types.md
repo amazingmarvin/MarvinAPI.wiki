@@ -156,6 +156,7 @@ The Inbox doesn't live inside the couchdb. Tasks and Projects that live inside t
  * @property {String} day - Schedule date or null/undefined. Only projects can be scheduled. This might also be "unassigned", so check for both. See https://github.com/amazingmarvin/MarvinAPI/issues/11
  * @property {String} firstScheduled - Which day the project was first assigned to, formatted as "YYYY-MM-DD" or "unassigned" if it was never scheduled yet. Used to calculate how many !!! in procrastination strategy.
  * @property {String} dueDate - Date when project is due, formatted as "YYYY-MM-DD".
+ * @property {String[]} labelIds - The IDs of labels assigned to the Project.  Any labelId that doesn't correspond to an existing label in strategySettings.labels should be ignored.
  * @property {Number} timeEstimate - How long the user thinks the project will take, in ms. When shown in Marvin this is added to the child tasks' time estimates.
  * @property {String} startDate - When this task can be started, formatted as "YYYY-MM-DD".
  * @property {String} endDate - When this task should be completed (soft deadline), formatted as "YYYY-MM-DD".
