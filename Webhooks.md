@@ -35,20 +35,21 @@ Webhooks have:
 
 ## Example: Tomato Timer
 
-When you start a tomato timer, (2.5s work, 0.5s break, 4 repeat), Marvin will generate the following webhooks:
+When you start a tomato timer, (2.5s work, 0.5s break, 4 repeat), if you don't have the "Confirm tomato completion" strategy setting on, Marvin will generate the following webhooks:
 
 ```javascript
 addTimer  { breakDuration: 500, cycle: 0, done: false, elapsed: 0, isWork: false, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
-timerDone { breakDuration: 500, cycle: 0, done: false, elapsed: 2500, isWork: true, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
+timerDone { breakDuration: 500, cycle: 0, done: false, elapsed: 2500, isWork: true, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500, needsConfirmation: false }
 timerDone { breakDuration: 500, cycle: 0, done: false, elapsed: 500, isWork: false, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
-timerDone { breakDuration: 500, cycle: 1, done: false, elapsed: 2500, isWork: true, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
+timerDone { breakDuration: 500, cycle: 1, done: false, elapsed: 2500, isWork: true, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500, needsConfirmation: false }
 timerDone { breakDuration: 500, cycle: 1, done: false, elapsed: 500, isWork: false, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
-timerDone { breakDuration: 500, cycle: 2, done: false, elapsed: 2500, isWork: true, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
+timerDone { breakDuration: 500, cycle: 2, done: false, elapsed: 2500, isWork: true, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500, needsConfirmation: false }
 timerDone { breakDuration: 500, cycle: 2, done: false, elapsed: 500, isWork: false, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
-timerDone { breakDuration: 500, cycle: 3, done: false, elapsed: 2500, isWork: true, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
+timerDone { breakDuration: 500, cycle: 3, done: false, elapsed: 2500, isWork: true, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500, needsConfirmation: false }
 timerDone { breakDuration: 500, cycle: 3, done: true, elapsed: 500, isWork: false, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
 ```
 
+If you *do* have the "Confirm tomato completion" strategy setting on, then `needsConfirmation` will be `true` (this property is included when the work timer ends), and an additional `addTimer` webhook will dispatch when you click to start the next timer (be it restarting the work timer or continuing to the break timer).
 
 # Technical details
 
