@@ -33,6 +33,23 @@ Webhooks have:
 * `"recordHabit"` - Triggered when a Habit is recorded. The *old* version of the document is sent in the POST body, along with `record` which is an object with `value` (the recorded value) and `time` (the `Date.now()` unix millisecond timestamp of the recording).
 * `"deleteHabit"` - Triggered when a Habit is deleted. The entire Habit document is sent in the POST body, along with an extra field `_deleted=true`.
 
+## Example: Tomato Timer
+
+When you start a tomato timer, (2.5s work, 0.5s break, 4 repeat), Marvin will generate the following webhooks:
+
+```javascript
+addTimer  { breakDuration: 500, cycle: 0, done: false, elapsed: 0, isWork: false, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
+timerDone { breakDuration: 500, cycle: 0, done: false, elapsed: 2500, isWork: true, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
+timerDone { breakDuration: 500, cycle: 0, done: false, elapsed: 500, isWork: false, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
+timerDone { breakDuration: 500, cycle: 1, done: false, elapsed: 2500, isWork: true, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
+timerDone { breakDuration: 500, cycle: 1, done: false, elapsed: 500, isWork: false, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
+timerDone { breakDuration: 500, cycle: 2, done: false, elapsed: 2500, isWork: true, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
+timerDone { breakDuration: 500, cycle: 2, done: false, elapsed: 500, isWork: false, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
+timerDone { breakDuration: 500, cycle: 3, done: false, elapsed: 2500, isWork: true, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
+timerDone { breakDuration: 500, cycle: 3, done: true, elapsed: 500, isWork: false, progress: 1, repeat: 4, taskId: null, timerId: 1, workDuration: 2500 }
+```
+
+
 # Technical details
 
 To prevent Marvin from becoming a DOS machine, Webhooks are sent as AJAX requests from the client. That means that your target server needs to configure CORS. If this turns out to be a major inconvenience, this could be improved in the future. Go ahead and file an issue on github if you feel this would be worthwhile.
