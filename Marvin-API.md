@@ -216,7 +216,7 @@ X-API-Token: XYZ
 [{ "_id": "abcdefg1234", "title": "quick", "color": "#f0a0a0", "icon": "tag", "groupId": "5421fabcdae" }, ...]
 ```
 
-The label groups can be found by [reading the sync database document](#Read any doc) `profile.strategySettings.labelSettings.groups`.
+The label groups can be found by [[reading the sync database document|Marvin API#read any doc]] `profile.strategySettings.labelSettings.groups`.
 
 See [[documentation for labels and label groups|Marvin data types#Labels]]
 
