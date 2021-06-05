@@ -508,6 +508,24 @@ Note: time blocks have `doc.db="PlannerItems"` since this feature was originally
  */
 ```
 
+# Rewards
+
+```javascript
+/**
+ * @typedef {Object} Reward
+ * @property {String} _id - The reward unique ID.
+ * @property {Number} isArchived - If true, then it's not shown in the organizer.
+ * @property {Number} rank - Order in organizer.
+ * @property {String} groupId - The group to which it belongs, from strategySettings.rewards.groups.
+ * @property {String} title - The rewards's title, like "Drink water".
+ * @property {String} note - Rich text note.
+ * @property {Boolean} isPinned - pinned rewards can be repeatedly claimed
+ * @property {Number} rewardPoints - How many reward points you have to spend to claim this
+ * @property {Number[]} earned - Array of Date.now() when it was claimed/earned. If not pinned, has at most one entry.
+ * @property {Number[]} spent - Array of Date.now() when it was spent. If not pinned, has at most one entry.
+ */
+```
+
 # Profile
 
 Some basic profile information is available at the `/api/me` endpoint (see [[Marvin API#Me]])
