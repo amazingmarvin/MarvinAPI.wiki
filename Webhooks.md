@@ -53,9 +53,7 @@ If you *do* have the "Confirm tomato completion" strategy setting on, then `need
 
 # Technical details
 
-To prevent Marvin from becoming a DOS machine, Webhooks are sent as AJAX requests from the client. That means that your target server needs to configure CORS. If this turns out to be a major inconvenience, this could be improved in the future. Go ahead and file an issue on github if you feel this would be worthwhile.
-
-Which headers are needed?
+To prevent Marvin from becoming a DOS machine, Webhooks are sent as cross-origin AJAX requests from the client. That means that your target server needs to configure CORS. Marvin will first send an OPTIONS "preflight" request, and then only send the POST/PUT/PATCH/GET request if you respond to the OPTIONS request with status 200 (OK) and provide the following response headers:
 
 ```http
 Access-Control-Allow-Methods: OPTIONS, POST # whichever methods you are using!
