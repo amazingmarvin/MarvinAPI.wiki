@@ -506,6 +506,18 @@ Note: time blocks have `doc.db="PlannerItems"` since this feature was originally
  * @property {Object} exceptions - A lookup of YYYY-MM-DD => { etag, calData, date, title, time, duration } (YYYY-MM-DD is originalDate!).
  * @property {any} recurrence - A Calendar-specific recurrence pattern, for recurring time blocks imported from calendar sync.
  * @property {String} note - The time block's note. This will soon be in Markdown format.
+ *
+ * Time Block colors are stored per-title in
+ * profile.strategySettings.plannerColors. This is an object where the key is
+ * the normalized title (see below), and the value is a hex-format color like
+ * "#ff00ff".
+ *
+ * Time Block label/category/smart list is stored per-title in
+ * profile.strategySettings.plannerSmartLists. This is an object where the key
+ * is the normalized title (see below), and the value is the ID of a
+ * category/label/smart list.
+ *
+ * Titles are normalized by removing non-word characters: /[^-_\p{L}0-9]/gu
  */
 ```
 
