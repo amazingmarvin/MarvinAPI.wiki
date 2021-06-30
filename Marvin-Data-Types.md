@@ -505,6 +505,7 @@ Note: time blocks have `doc.db="PlannerItems"` since this feature was originally
  * @property {Object} cancelDates - A lookup of YYYY-MM-DD => true, indicating dates for which this time block has been deleted.
  * @property {Object} exceptions - A lookup of YYYY-MM-DD => { etag, calData, date, title, time, duration } (YYYY-MM-DD is originalDate!).
  * @property {any} recurrence - A Calendar-specific recurrence pattern, for recurring time blocks imported from calendar sync.
+ * @property {String} note - The time block's note. This will soon be in Markdown format.
  */
 ```
 
