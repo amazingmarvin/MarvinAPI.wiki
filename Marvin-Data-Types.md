@@ -539,9 +539,21 @@ Note: time blocks have `doc.db="PlannerItems"` since this feature was originally
  */
 ```
 
+## ProfileItems
+
+Most of your configuration lives within the `"profile"` section of your sync database and can be read and manipulated using [[Database Access]]. So, for example, when the time block documentation above refers to profile.strategySettings.plannerColors, that means you will find a ProfileItem in your database with `_id="strategySettings.plannerColors"`, and `val={Work:"#ff00ff",...}`. You can use [[Marvin API#read-any-doc]] to read these values one-at-a-time, or use [[Database Access]] to read and manipulate them with more power. Note: take care when editing these values as it would be easy to store something invalid and cause Marvin to crash on startup.
+
+```
+/**
+ * @typedef {Object} ProfileItem
+ * @property {String} _id
+ * @property {*} val - The profile value.
+ */
+```
+
 # Profile
 
-Some basic profile information is available at the `/api/me` endpoint (see [[Marvin API#Me]])
+Some basic profile information is available at the `/api/me` endpoint (see [[Marvin API#Me]]). This is from your user account data stored in Marvin's central servers, and is confusingly different than the `profile` information that lives in your sync database. See ProfileItems above.
 
 ```go
 type Profile struct {
