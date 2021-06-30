@@ -9,7 +9,7 @@ Configure Webhooks to have Marvin contact your server when certain actions are t
 Go to the API strategy settings in Marvin to set up Webhooks. You can also create them using the API by editing the array in `profile.strategySettings.webhooks`.
 
 Webhooks have:
-* `type` - (one of `"add"`, `"edit"`, `"markDone"`, `"delete"`, `"startTracking"`, `"stopTracking"`, `"addTimer"`, `"pauseTimer"`, `"resumeTimer"`, `"deleteTimer"`, `"timerDone"`, `"addHabit"`, `"editHabit"`, `"recordHabit"`, `"deleteHabit"`)
+* `type` - (one of `"add"`, `"addTask"`, `"addProject"`, `"edit"`, `"editTask"`, `"editProject"`, `"markDone"`, `"markDoneTask"`, `"markDoneProject"`, `"delete"`, `"deleteTask"`, `"deleteProject"`, `"startTracking"`, `"stopTracking"`, `"addTimer"`, `"pauseTimer"`, `"resumeTimer"`, `"deleteTimer"`, `"timerDone"`, `"addHabit"`, `"editHabit"`, `"recordHabit"`, `"deleteHabit"`)
 * `smartListId` - A smart list, label, or project that can be used to filter which tasks/projects trigger the webhook. In other words, if this is set, then when a task or project is added, edited, marked done, or deleted, (or a task starts tracking or stops tracking), it is first checked against the smart list/label/project.
 * `method` - One of `"GET"`, `"POST"`, or `"PUT"`. JSON data is sent for `"POST"` and `"PUT"` requests (in the request body), and encoded as query params for `"GET"`, like `"yourwebhook.com/endpoint?title=example&dueDate=2020-10-15"`
 * `url` - The entire API endpoint, like `"https://example.com:8080/api/v2/marvinTask"`.
@@ -18,9 +18,17 @@ Webhooks have:
 ## Types
 
 * `"add"` - Triggered when a task or project is added (if it matches the given smart list (if any) on creation). Not triggered for categories or other items. The entire task/project object is sent in the request body (or query params when using GET method).
+* `"addTask"` - Same as above, but only triggered when a Task is added.
+* `"addProject"` - Same as above, but only triggered when a Project is added.
 * `"edit"` - Triggered when a task or project is edited. The entire task is object sent for your convenience, along with an extra field `setter` object like `{ "dueDate": "2020-10-15" }` if it was the due date that changed. This is not sent when `"done"` is set to `true`! Use the `"markDone"` webhook for that. It will, however, be sent when `"done"` is set to `false`. If this webhook is configured with a `smartListId`, then the smart list/label/category is only checked AFTER the change.
+* `"editTask"` - Same as above, but only triggered when a Task is edited.
+* `"editProject"` - Same as above, but only triggered when a Project is edited.
 * `"markDone"` - Triggered when a task or project is marked as done. The entire task/project object is sent.
+* `"markDoneTask"` - Same as above, but only triggered when a Task is marked done.
+* `"markDoneProject"` - Same as above, but only triggered when a Project is marked done.
 * `"delete"` - Triggered when a task or project is deleted. The entire task/project is sent.
+* `"deleteTask"` - Same as above, but only triggered when a Task is deleted.
+* `"deleteProject"` - Same as above, but only triggered when a Project is deleted.
 * `"startTracking"` - Triggered when you start tracking a task. The entire task object is sent.
 * `"stopTracking"` - Triggered when you stop tracking a task. The entire task object is sent, including the newly updated `"times"` and `"duration"` fields.
 * `"addTimer"` - Triggered when you start a timer or tomato work session. The entire timer object is sent.
