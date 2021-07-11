@@ -250,6 +250,25 @@ See [[Marvin data types#Tasks]] for documentation about duration and times.
 
 See [[Marvin data types#Time Tracking]] for more documentation about how time tracking times are stored.
 
+## Getting time track info
+
+Marvin caches time track data in `task.times` and `task.duration`. But if you use the API to do time tracking and don't update the task, or if something went wrong with sync, then this info might be missing. You can get the source of truth about time track data using the `/api/tracks` endpoint.
+
+You can request the time track data for up to 100 tasks at once. This API will then return an array of time track data with `taskId` and a `times` array. See [[Marvin data types#Tasks]] for documentation about times.
+
+```
+POST /api/tracks
+POST /api/times # alias you can use if "track" is in a browser extension blacklist
+X-API-TOKEN: XYZ
+{
+  "taskIds": ["nfieamewpemnfiqe"],
+}
+=>
+[
+  { "taskId": "nfieamewpemnfiqe", "times": [1625985037144, 1625985043470, 1625985049000, 1625985054374] }
+]
+```
+
 ## Claiming reward points
 
 Completed a task or celebrating something? Claim some reward points.
