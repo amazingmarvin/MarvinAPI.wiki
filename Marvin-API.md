@@ -135,6 +135,26 @@ X-API-Token: XYZ
 
 If not scheduled, use `day=null`.
 
+## Create an event
+> experimental
+
+You can quickly create an event with a POST request:
+
+Note: send actual JSON. The following has inline documentation.
+
+Note: calendar sync happens on the client. You must have Marvin running on one of your devices in order for this event to be calendar synced!
+
+```
+POST /api/addEvent
+X-API-Token: XYZ
+{
+  "title": "Haircut",
+  "note": "Problems 1-4", // Use markdown
+  "length": 3600000, // ms
+  "start": "2021-08-21T14:30:00.000Z", // ISO formatted start time
+}
+```
+
 ## Read any doc
 > stable
 
