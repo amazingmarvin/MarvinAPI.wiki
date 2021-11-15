@@ -202,6 +202,25 @@ X-API-Token: XYZ
 [...]
 ```
 
+Time zone issues are possible here (the server is UTC+0), so it's best to provide a date. This can either be done using a query parameter or the `X-Date` header. In both cases, use the date format `"YYYY-MM-DD"`.
+
+```
+GET /api/todayItems?date=2021-11-15
+X-API-Token: XYZ
+=>
+[...]
+```
+
+OR
+
+```
+GET /api/todayItems
+X-API-Token: XYZ
+X-Date: 2021-11-15
+=>
+[...]
+```
+
 ## Get tasks and projects that are due today
 > stable, but improvements coming
 
