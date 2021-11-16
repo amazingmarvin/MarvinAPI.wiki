@@ -2,6 +2,8 @@ When you access or modify the data from your database, you can use the following
 
 # Tasks
 
+See [[Recurrence]] for information about how recurring tasks, saved tasks, and pinned tasks work.
+
 ```javascript
 /**
  * @typedef {Object} Task
@@ -142,6 +144,8 @@ Marvin has infinite nesting of categories and projects. Main categories have `pa
 
 The Inbox doesn't live inside the couchdb. Tasks and Projects that live inside the Inbox have `parentId="unassigned"`.
 
+See [[Recurrence]] for information about how recurring projects and saved projects work.
+
 ```javascript
 /**
  * @typedef {Object} Task
@@ -212,7 +216,7 @@ Notes:
 
 # RecurringTasks
 
-Recurring Task and Project instances are created based on a separate item in the database with `db="RecurringTasks"`.
+Recurring Task and Project instances are created based on a separate item in the database with `db="RecurringTasks"`. See [[Recurrence]] for more information.
 
 ```javascript
 /**
@@ -250,7 +254,7 @@ Recurring Task and Project instances are created based on a separate item in the
 
 # Saved Items
 
-Templates for the "Saved Items (Templates)" strategy. These items have `db="SavedItems"`.
+Templates for the "Saved Items (Templates)" strategy. These items have `db="SavedItems"`. See [[Recurrence]] for more information.
 
 ```javascript
  * Collection for saved tasks, task groups, and projects.
@@ -519,6 +523,9 @@ The following values are possible in the `mpNotes` array and describe how Marvin
 ```
 
 # Events
+
+See [[Recurrence]] for more information about recurring events.
+
 ```javascript
 /**
  * @typedef {Object} Event
@@ -543,6 +550,8 @@ The following values are possible in the `mpNotes` array and describe how Marvin
 # Time Blocks
 
 Note: time blocks have `doc.db="PlannerItems"` since this feature was originally called "Planner". Similarly, time block sections come from the `"plannerStructure"` strategy.
+
+See [[Recurrence]] for more information about recurring time blocks.
 
 ```javascript
 /**
