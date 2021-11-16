@@ -248,6 +248,23 @@ Recurring Task and Project instances are created based on a separate item in the
  */
 ```
 
+# Saved Items
+
+Templates for the "Saved Items (Templates)" strategy. These items have `db="SavedItems"`.
+
+```javascript
+ * Collection for saved tasks, task groups, and projects.
+ *
+ * @typedef {Object} SavedItem
+ * @property {String} _id - Unique ID
+ * @property {String} itemType - One of "task", "taskGroup", or "project"
+ * @property {String} title - Item title (same as task title if itemType is "task").
+ * @property {Number} rank - Order in organizer.
+ * @property {Object[]} tasks - Always has length=1 if itemType="task"
+ * @property {String} defaultParentId - Which category/project to load into by default.
+
+```
+
 # Labels
 
 ```javascript
