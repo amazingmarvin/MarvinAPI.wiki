@@ -210,6 +210,44 @@ Notes:
 
 </details>
 
+# RecurringTasks
+
+Recurring Task and Project instances are created based on a separate item in the database with `db="RecurringTasks"`.
+
+```javascript
+/**
+ * Collection for recurring tasks and sequences (recurring tasks with subtasks).
+ *
+ * To keep track of how far into the future recurring task instances have been
+ * generated, the date is stored in the profile:
+ * profile.createdUpTo.recurringTaskId => date
+ *
+ * @typedef {Object} RecurringTask
+ * @property {String} _id - Unique ID
+ * @property {String} recurringType - One of "task", "sequence" (no longer used), or "project"
+ * @property {String} title - Title of generated task.
+ * @property {String} parentId - ID of Category/Project where tasks will be placed.
+ * @property {String} type - One of "daily", "weekly", "monthly", "n per week", "repeat", "repeat week", "repeat month", "repeat year", "echo", "onOff", or "custom".
+ * @property {Number} day - "weekly" only... specifies which day of the week the task is assigned to by default.  0=Sunday.
+ * @property {Number} date - "monthly" only... specifies which date of the month the task is assigned to by default.  1=1st.  29/30/31 will go to last day of the month if the month has fewer days.
+ * @property {Number[]} weekDays - "n per week" only.  Which days of week the task is generated.  0=Sunday.
+ * @property {Number} repeat - How often to repeat, 2=every other day for "repeat" or every other X for "repeat X".
+ * @property {String} repeatStart - "repeat" and "repeat X" only, date when to start repeating.
+ * @property {Boolean} limitToWeekdays - If true, then only schedule on weekdays, pushing to Friday if necessary.  Only available for "monthly" and "repeat month".
+ * @property {Task[]} subtaskList - A list of subtasks to be added to the task.
+ * @property {String} section - Default generated task section, like "Afternoon".
+ * @property {Number} timeEstimate - Time estimate in ms.
+ * @property {String[]} labelIds - IDs of labels attached to recurringTask.
+ * @property {Number} dueIn - How far ahead (in days) to make project due (recurringType="project" only).
+ * @property {String} autoPlan - If given, then set plannedWeek/plannedMonth (recurringType="project" only).  Possible values are "plannedWeek" and "plannedMonth".
+ * @property {Number} echoDays - "echo" only... another task is scheduled this many days after a task is completed.
+ * @property {Number} onCount - "onOff" only. Number of days "on".
+ * @property {Number} offCount - "onOff" only. Number of days "off".
+ * @property {String} customRecurrence - Human-readable text like (every) "month on the 2nd last Friday". This uses the toText format from rrule, but extended for a few extra rules that Marvin supports.
+ * @property {String} endDate - YYYY-MM-DD, no longer generated after this date.
+ */
+```
+
 # Labels
 
 ```javascript
