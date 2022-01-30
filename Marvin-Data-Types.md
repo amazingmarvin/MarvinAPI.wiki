@@ -520,6 +520,7 @@ The following values are possible in the `mpNotes` array and describe how Marvin
 // @property {String} color - Calendar color, like "#9fc6e7"
 // @property {String} accessRole - "reader", "writer", or "owner"
 // @property {Number} rank - Index in list.  This is important now that we can have two-way sync without label/parent.
+// @property {Number} timeZoneFix - Default timeZoneFix for events synced with this calendar. See Events for more info.
 ```
 
 # Events
@@ -544,6 +545,7 @@ See [[Recurrence]] for more information about recurring events.
  * @property {Object} exceptions - A lookup of YYYY-MM-DD => { etag, calData, start, title, length } (YYYY-MM-DD is originalDate!). This is when there are changes to one instance of an event.
  * @property {String} note - A note ("description" in gcal, "DESCRIPTION" in caldav). This is HTML in gcal and outlook, and plain text in other calendars. On mobile it's shown as plain text even if the note was created as HTML, so probably in the future I'll convert to markdown and use a markdown editor everywhere in Marvin.
  * @property {Boolean} hidden - Set to true when hiding a read-only event.
+ * @property {Number} timeZoneFix - Number of ms to adjust start time in case of time zone issues.
  */
 ```
 
