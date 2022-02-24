@@ -645,6 +645,8 @@ type Profile struct {
 	DefaultSnooze           int       `json:"defaultSnooze"` // Default snooze duration, in minutes. 0=use default of 5 minutes
 	DefaultAutoSnooze       bool      `json:"defaultAutoSnooze"` // Whether to autoSnooze by default. Defaults to false.
 	DefaultOffset           int       `json:"defaultOffset"` // Default reminder offset, in minutes. Defaults to 0 which is to remind at the task time
+	Tracking      string `json:"tracking"`      // ID of task the user is tracking
+	TrackingSince int64  `json:"trackingSince"` // Date.now() when user started tracking task
 	CurrentVersion          string    `json:"currentVersion"` // Current front-end version
 	SignupAppVersion        string    `json:"signupAppVersion"` // The current Marvin version when you signed up
 }
