@@ -649,3 +649,29 @@ type Profile struct {
 	SignupAppVersion        string    `json:"signupAppVersion"` // The current Marvin version when you signed up
 }
 ```
+
+# Reminders
+
+These server-side Reminders are needed in order to get push notifications on your mobile device. Use the Reminder APIs to list, create, and delete them.
+
+```go
+type Reminder struct {
+	Time       int64  `json:"time"`                            // unix timestamp (seconds)
+	Offset     int    `json:"offset" datastore:",noindex"`     // Minutes ahead of time that user wants to be reminded, -1=use default
+	ReminderId string `json:"reminderId"`                      // Unique (per-user) ID of reminder; either taskId or a randId for reminders unrelated to tasks
+	Type       string `json:"type"`                            // Careful: no longer than 10 characters! See below for types
+	Title      string `json:"title" datastore:",noindex"`      // Task title which will be shown in notification.  Capped at 200 characters
+	Snooze     int    `json:"snooze" datastore:",noindex"`     // Snooze duration, in minutes.
+	AutoSnooze bool   `json:"autoSnooze" datastore:",noindex"` // Whether to auto-snooze the reminder
+	CanTrack   bool   `json:"canTrack"`                        // True if user has trackTime strategy on; "Track Time" action can be shown instead of "Dismiss".
+}
+
+// Possible Reminder types
+const (
+	REM_TASK        = "T"  // A task with a time
+	REM_MANUAL      = "M"  // User manually set a reminder not corresponding to a task/project
+	REM_DUE_TASK    = "DT" // A task with a due date
+	REM_DUE_PROJECT = "DP" // A project with a due date
+	REM_TEST        = "t"
+)
+```
