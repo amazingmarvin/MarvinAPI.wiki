@@ -390,3 +390,58 @@ X-API-Token: XYZ
 ```
 
 See [[Marvin Data Types#Profile]] for documentation on which fields are available and what they mean.
+
+# Reminders
+
+Reminders are attached to Tasks for display in Marvin (see [[documentation for Tasks|Marvin data types#Tasks]]). But they must also be set on the server in order to get push notification on your mobile device. Use the following Reminder APIs to list, set, and delete Reminders on the server. Note: if you have cloud sync disabled and don't want to share task titles with Marvin's servers, then don't use these APIs! These APIs are not used within Marvin when your cloud sync is disabled in order to avoid leaking Task data.
+
+## Get a list of all reminders
+
+See [[documentation for Reminders|Marvin data types#Reminders]].
+
+```
+GET /api/reminders
+X-Full-Access-Token: ABC
+=>
+Reminder[]
+```
+
+## Set reminders
+
+See [[documentation for Reminders|Marvin data types#Reminders]].
+
+```
+POST /api/reminder/set
+X-API-Token: XYZ
+{
+  reminders: Reminder[], // Reminders to set
+}
+=>
+"OK"
+}
+```
+
+## Delete one or more Reminders
+
+Be sure to also delete the reminder info in the corresponding Tasks in order to keep the Marvin user interface accurate.
+
+```
+POST /api/reminder/delete
+X-API-Token: XYZ
+{
+  reminderIds: String[], // IDs of Reminders to delete
+}
+=>
+"OK"
+```
+
+## Delete all Reminders
+
+Be sure to also delete the reminder info in the corresponding Tasks in order to keep the Marvin user interface accurate.
+
+```
+POST /api/reminder/deleteAll
+X-Full-Access-Token: ABC
+=>
+"OK"
+```
