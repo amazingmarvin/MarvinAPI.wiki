@@ -178,6 +178,36 @@ X-Full-Access-Token: ABC
 }
 ```
 
+## Update any doc
+> experimental
+
+With the `fullAccessToken` you can update any doc.
+
+```
+POST /api/update
+X-Full-Access-Token: ABC
+{
+  "itemId": "xy12n3i123",
+  "setters": [
+    { "key": "done", "val": true },
+    { "key": "fieldUpdates.done", "val": 1648122403647 },
+    { "key": "updatedAt", "val": 1648122403647 }
+  ]
+}
+=>
+{
+  "_id": "xy12n3i123",
+  "_rev": "2-xyz",
+  "done": true,
+  "fieldUpdates": {
+    "done": 1648122403647
+  },
+  "updatedAt": 1648122403647,
+  "title": "Example task",
+  ...
+}
+```
+
 ## Get the currently tracked task
 > stable, but will be extended to include how long tracked
 
