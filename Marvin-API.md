@@ -160,22 +160,37 @@ X-API-Token: XYZ
 
 With the `fullAccessToken` you can GET any individual document in the couchdb database by ID.
 
+Bug fix / breaking change: in the past this API only worked when reading `ProfileItems` since it returned the `val` field directly. Now the entire document is returned, even when `db="ProfileItems"`.
+
 ```
 GET /api/doc?id=strategySettings.labelSettings.groups
 X-Full-Access-Token: ABC
 =>
 {
-  "qoq4xtw653fGv": {
-    "_id": "qoq4xtw653fGv",
-    "title": "Example group",
-    "rank": 1,
-    "createdAt": 1595057624899,
-    "isExclusive": true,
-    "color": "#29224a",
-    "icon": "inbox"
-  },
-  ...
+   "_id" : "strategySettings.labelSettings.groups",
+   "_rev" : "12-8dcc836705e9f1ae98f1525092b82b31",
+   "createdAt" : 1564154150216,
+   "db" : "ProfileItems",
+   "fieldUpdates" : {
+      "createdAt" : 1568180186429,
+      "db" : 1568180586429,
+      "updatedAt" : 1568180536429,
+      "val" : 1582132559581
+   },
+   "updatedAt" : 1582132559548,
+   "val" : {
+      "84fYiqsxgZadr" : {
+         "_id" : "81fYbqsxGZadr",
+         "createdAt" : 1564159272192,
+         "icon" : "cxicons8-circled-7",
+         "isExclusive" : false,
+         "isMenu" : true,
+         "rank" : 4,
+         "title" : "numbers"
+      }
+   }
 }
+
 ```
 
 ## Update any doc
