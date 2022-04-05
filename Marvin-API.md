@@ -262,7 +262,9 @@ Be careful with this API! Marvin's Trash functionality is client-side only, so y
 ```
 POST /api/doc/delete
 X-Full-Access-Token: ABC
-xy12n3i123
+{
+  "itemId": "xy12n3i123"
+}
 ```
 
 ## Get the currently tracked task
