@@ -196,10 +196,12 @@ X-Full-Access-Token: ABC
 ## Update any doc
 > experimental
 
-With the `fullAccessToken` you can update any doc.
+With the `fullAccessToken` you can update any doc. It is recommended that you update `fieldUpdates.FIELD` in order to get functioning conflict resolution and `updatedAt` for correct display within Marvin.
+
+Be careful with this API! Updating a document, especially a setting, and giving it the wrong shape might cause Marvin to crash on startup. You can probably remedy this with `/api/doc/delete` or by sending another `/api/doc/update` with the correct value, but it won't always be obvious to find out what went wrong. You may have to contact support in order to get a working Marvin again. Read the [[Marvin data types]] documentation carefully to avoid creating invalid documents.
 
 ```
-POST /api/update
+POST /api/doc/update
 X-Full-Access-Token: ABC
 {
   "itemId": "xy12n3i123",
@@ -221,6 +223,46 @@ X-Full-Access-Token: ABC
   "title": "Example task",
   ...
 }
+```
+
+## Create any doc
+> experimental
+
+With the `fullAccessToken` you can create any doc. It is recommended that you include `createdAt` for correct display within Marvin.
+
+Be careful with this API! Creating a document, especially a setting, and giving it the wrong shape might cause Marvin to crash on startup. You can probably remedy this with `/api/doc/delete` or by sending a `/api/doc/update` with the correct value, but it won't always be obvious to find out what went wrong. You may have to contact support in order to get a working Marvin again. Read the [[Marvin data types]] documentation carefully to avoid creating invalid documents.
+
+```
+POST /api/doc/create
+X-Full-Access-Token: ABC
+{
+  "_id": "xy12n3i123",
+  "db": "Tasks",
+  "title": "Example task",
+  "done": false,
+  "createdAt": 1649150426400
+}
+=>
+{
+  "_id": "xy12n3i123",
+  "_rev": "1-xyz",
+  "title": "Example task",
+  "done": false,
+  "createdAt": 1649150426400
+}
+```
+
+## Delete any doc
+> experimental
+
+With the `fullAccessToken` you can delete any doc.
+
+Be careful with this API! Marvin's Trash functionality is client-side only, so you won't be able to recover any documents deleted in this way (unless you implement your own trash functionality). Deleting a document shouldn't cause Marvin to crash on startup.
+
+```
+POST /api/doc/delete
+X-Full-Access-Token: ABC
+xy12n3i123
 ```
 
 ## Get the currently tracked task
