@@ -310,11 +310,19 @@ X-Date: 2021-11-15
 [...]
 ```
 
-## Get tasks and projects that are due today
+## Get open Tasks and Projects that are due today (or earlier)
 > stable, but improvements coming
 
 ```
 GET /api/dueItems
+X-API-Token: XYZ
+=>
+[...]
+```
+
+You can also choose a date other than today by setting the `by` query param. This is a good idea in any case since you may or may not be in the same time zone as the server.
+
+```GET /api/dueItems?by=2022-09-11
 X-API-Token: XYZ
 =>
 [...]
