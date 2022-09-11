@@ -322,7 +322,8 @@ X-API-Token: XYZ
 
 You can also choose a date other than today by setting the `by` query param. This is a good idea in any case since you may or may not be in the same time zone as the server.
 
-```GET /api/dueItems?by=2022-09-11
+```
+GET /api/dueItems?by=2022-09-11
 X-API-Token: XYZ
 =>
 [...]
