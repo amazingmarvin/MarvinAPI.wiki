@@ -543,3 +543,15 @@ X-Full-Access-Token: ABC
 =>
 "OK"
 ```
+
+## Get Goals
+> stable
+
+See [[Goals|Marvin data types#goals]] for documentation of the data format.
+
+```
+GET /api/goals
+X-API-Token: XYZ
+=>
+[{ _id: "123", title: "Example Goal", ... }]
+```
