@@ -85,6 +85,40 @@ Working sample code (just change the API token):
 curl -H 'X-API-Token: test' -XPOST -d '{"title": "Example API task +today"}' https://serv.amazingmarvin.com/api/addTask 
 ```
 
+## Mark a task done
+> experimental
+
+You can mark a task done by POSTing its ID to `/api/markDone`.
+
+```
+POST /api/addProject
+X-API-Token: XYZ
+{
+  "itemId": "x23n123nk",
+  "timeZoneOffset": 60
+}
+```
+
+Your timezone offset, in minutes, should be included in order to correctly determine the date when the task was marked done.
+
+Many things happen in the Marvin client when you mark a task done. *Some* of these are implemented, and more will be implemented in the future. If a feature is missing that affects your workflow, please [create an issue](https://github.com/amazingmarvin/MarvinAPI/issues).
+
+* [X] Handle pinned tasks
+* [X] Stop tracking time
+* [X] Repeat after X days (echo)
+* [ ] Repeat after X days - subtasks
+* [ ] Repeat after X days - due date
+* [ ] Repeat after X days - end date
+* [ ] Repeat after X days - plannedWeek/plannedMonth
+* [ ] Repeat after X days - limit to weekdays
+* [X] Give reward points
+* [ ] Attached rewards
+* [ ] Kudos
+* [ ] Update "worked on at"
+
+Won't be implemented:
+* smart reward points
+
 ## Create a project
 > stable
 
