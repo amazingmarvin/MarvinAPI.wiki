@@ -91,7 +91,7 @@ curl -H 'X-API-Token: test' -XPOST -d '{"title": "Example API task +today"}' htt
 You can mark a task done by POSTing its ID to `/api/markDone`.
 
 ```
-POST /api/addProject
+POST /api/markDone
 X-API-Token: XYZ
 {
   "itemId": "x23n123nk",
