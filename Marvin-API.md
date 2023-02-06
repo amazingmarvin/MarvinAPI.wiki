@@ -39,7 +39,7 @@ X-API-Token: XYZ
 {
   "done": false,
   "day": "2020-07-17",
-  "title": "Work 30m homework #School", // supports some autocompletion (parent, day, dueDate, plannedWeek, plannedMonth, timeEstimate, labels, isStarred)
+  "title": "Work 30m homework #School", // supports some autocompletion (parent, day, dueDate, plannedWeek, plannedMonth, timeEstimate, labels, isStarred). Use header X-Auto-Complete=false to disable autocompletion.
   "parentId": "xyz", // ID of parent category/project
   "labelIds": ["abc", "def"], // IDs of labels
   "firstScheduled": "2020-07-17",
@@ -75,7 +75,7 @@ X-API-Token: XYZ
 }
 ```
 
-The title will be processed similar to autocompletion within Marvin.  So if you use "Example task +today", then the task will be scheduled for today and " +today" will be removed from the title.  If you put "#Parent Category" or "@label1 @label2" in the title, they will be resolved to their IDs when you open Marvin.
+Unless you add an `X-Auto-Complete=false` header, the title will be processed similar to autocompletion within Marvin.  So if you use "Example task +today", then the task will be scheduled for today and " +today" will be removed from the title.  If you put "#Parent Category" or "@label1 @label2" in the title, they will be resolved to their IDs when you open Marvin.
 
 See [[Marvin data types]] for documentation about how these fields work.  Only the above fields are consumed by this API.  If you want to set other fields, [[add directly to the couchdb|Database access]].
 
