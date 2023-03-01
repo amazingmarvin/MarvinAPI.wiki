@@ -318,6 +318,8 @@ X-API-Token: XYZ
 ## Get child tasks/projects of a category/project
 > experimental
 
+Marvin has infinite nesting of tasks/projects with categories/projects. The ID of an item's parent is stored in its `parentId` field. You can use the `/api/children` endpoint to query the children of a category/project. This returns all items that have `parentId` equal to the ID you provide. You will have to do additional queries if you want to retrieve the nested grandchildren, and further descendants. Note: this endpoint also returns completed items (`done=true`).
+
 ```
 GET /api/children?parentId=unassigned
 X-API-Token: XYZ
