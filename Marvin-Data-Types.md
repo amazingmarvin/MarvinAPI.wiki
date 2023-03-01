@@ -142,7 +142,9 @@ Subtasks live directly within the Task document in an Object where the key is th
 
 Marvin has infinite nesting of categories and projects. Main categories have `parentId="root"`, and nested categories/projects have `parentId` equal to the `_id` of their parent. This storage format makes cycles and orphans a possibility, and Marvin does its best to gracefully handle these cases. If you restart Marvin then you will find orphans in your Inbox. Any orphan/cycle problems you inadvertantly create can be fixed by following [this guide](https://help.amazingmarvin.com/en/articles/4311081-fixing-category-project-cycles-and-orphans).
 
-The Inbox doesn't live inside the couchdb. Tasks and Projects that live inside the Inbox have `parentId="unassigned"`.
+The Inbox doesn't live inside the couchdb as its own document. Tasks and Projects that live inside the Inbox have `parentId="unassigned"`. The color of the Inbox is stored in a [[Profile Item|Marvin data types#profileitems]], specifically `inboxColor`.
+
+Both Projects and Categories have the field `db="Categories"`. Projects are marked with `type="project"`. There are several differences between Categories and Projects. Projects can be scheduled, given due dates and priorities, and marked done. And whereas both Categories and Projects can have child Tasks and Projects, only Categories can have child Categories.
 
 See [[Recurrence]] for information about how recurring projects and saved projects work.
 
