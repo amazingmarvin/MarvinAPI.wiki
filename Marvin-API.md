@@ -374,6 +374,17 @@ X-API-Token: XYZ
 [...]
 ```
 
+## Get a list of today's time blocks
+> experimental
+
+```
+GET /api/todayTimeBlocks?date=2023-02-28
+X-API-Token: XYZ
+X-Date: 2023-02-28 // Can be sent instead of query parameter
+=>
+[...]
+```
+
 ## Get a list of all categories
 > stable
 
