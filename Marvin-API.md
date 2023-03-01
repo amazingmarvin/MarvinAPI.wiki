@@ -326,6 +326,8 @@ X-Parent-Id: unassigned // optional, can be used instead of query parameter
 [...]
 ```
 
+The response is an array of [[Projects|Marvin data types#categories-and-projects]] and [[Tasks|Marvin data types#tasks]].
+
 ## Get tasks and projects scheduled today (including rollover/auto-schedule due items if enabled)
 > stable, but improvements coming
 
@@ -384,6 +386,8 @@ X-Date: 2023-02-28 // Can be sent instead of query parameter
 =>
 [...]
 ```
+
+The response is an array of [[Time Blocks|Marvin data types#time-blocks]].
 
 ## Get a list of all categories
 > stable
