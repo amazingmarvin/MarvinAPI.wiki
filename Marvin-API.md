@@ -315,6 +315,17 @@ X-API-Token: XYZ
 }
 ```
 
+## Get child tasks/projects of a category/project
+> experimental
+
+```
+GET /api/children?parentId=unassigned
+X-API-Token: XYZ
+X-Parent-Id: unassigned // optional, can be used instead of query parameter
+=>
+[...]
+```
+
 ## Get tasks and projects scheduled today (including rollover/auto-schedule due items if enabled)
 > stable, but improvements coming
 
