@@ -557,7 +557,7 @@ Reminders are attached to Tasks for display in Marvin (see [[documentation for T
 
 ## Get a list of all reminders
 
-See [[documentation for Reminders|Marvin data types#Reminders]].
+Sending a GET to the `/api/reminders` endpoint will return an array of all reminders that are currently scheduled. See [[documentation for Reminders|Marvin data types#Reminders]].
 
 ```
 GET /api/reminders
@@ -568,13 +568,22 @@ Reminder[]
 
 ## Set reminders
 
-See [[documentation for Reminders|Marvin data types#Reminders]].
+You can set one or more reminders using the `/api/reminder/set` endpoint. POST an array of Reminders to set them. See [[documentation for Reminders|Marvin data types#Reminders]]. Reminders are currently only pushed to mobile phones, so make sure that you have installed the Amazing Marvin mobile app and logged in. If the Reminders you create correspond to scheduled tasks, be sure to update the reminder info in the task in order to keep the Marvin user interface accurate.
 
 ```
 POST /api/reminder/set
 X-API-Token: XYZ
 {
-  reminders: Reminder[], // Reminders to set
+  "reminders": [{
+    "time": 1678098457794,
+    "offset": 5,
+    "reminderId": "AA64AC0A-42BD-4EC7-A9F9-8E27BDFA3665",
+    "type": "M",
+    "title": "Example reminder",
+    "snooze": 9,
+    "autoSnooze": true,
+    "canTrack": false
+  }]
 }
 =>
 "OK"
