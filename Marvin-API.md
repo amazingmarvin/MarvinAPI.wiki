@@ -626,3 +626,53 @@ X-API-Token: XYZ
 =>
 [{ _id: "123", title: "Example Goal", ... }]
 ```
+
+# Habits
+
+The `/api/updateHabit` endpoint is used to record, undo record, and rewrite the history of habits. By default the endpoints only affect the backend database (which is the source of truth). You should either update the Habit stored in cloudant yourself (See [[Database Access]]), or set `updateDB=true` to have the server do it for you.
+
+## Record a habit
+> experimental
+
+```
+POST /api/updateHabit
+X-API-Token: XYZ
+{
+  "habitId": "1n2ifni0qnf31",
+  "time": 1678378323530,
+  "value": 4
+  "updateDB": true
+}
+=>
+New Habit Value
+```
+
+## Undo last habit recording
+> experimental
+
+```
+POST /api/updateHabit
+X-API-Token: XYZ
+{
+  "habitId": "1n2ifni0qnf31",
+  "undo": true,
+  "updateDB": true
+}
+=>
+New Habit Value
+```
+
+## Rewrite habit history
+> experimental
+
+```
+POST /api/updateHabit
+X-API-Token: XYZ
+{
+  "habitId": "1n2ifni0qnf31",
+  "history": [1646092800000, 2, 1678378323530, 4],
+  "updateDB": true
+}
+=>
+New Habit Value
+```
