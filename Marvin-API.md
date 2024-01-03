@@ -688,3 +688,5 @@ X-API-Token: XYZ
 =>
 [...]
 ```
+
+If you include `?raw=1`, then the entire habit objects will be returned, rather than just history information. You will need to send the full access token in this case.
