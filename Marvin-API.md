@@ -677,6 +677,18 @@ X-API-Token: XYZ
 New Habit Value
 ```
 
+## Get a Habit
+> experimental
+
+You can retrieve a Habit, including its full history, using the `/api/habit` endpoint. This retrieves a [[Habit|Marvin data types#habits]].
+
+```
+GET /api/habit?id=abc
+X-API-Token: XYZ
+=>
+{...}
+```
+
 ## List Habits
 > experimental
 
