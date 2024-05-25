@@ -1,5 +1,11 @@
 Please read the entire Overview before diving in. I promise to keep it short!
 
+# OpenAPI
+
+You can use a tool like Swagger UI or Postman to view Marvin's OpenAPI spec.
+
+[View OpenAPI specification](https://github.com/amazingmarvin/MarvinAPI/blob/master/marvin-api.yaml)
+
 # Overview
 
 ## Direct database access
